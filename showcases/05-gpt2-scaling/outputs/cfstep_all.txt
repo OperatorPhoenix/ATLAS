@@ -1,0 +1,23 @@
+
+================  gpt2  — the instrument as a closed-form last-layer trainer  ================
+  T1 EXACT GRADIENT (no backprop): max|instr_grad - autograd| = 3.0e-15 [PASS]  (base loss 4.6598)
+  T2 EXACT LOSS (no full forward): |L_instr(ΔW) - actual| = 3.2e-14 [PASS]
+  T3 EXACT LINE SEARCH: loss along −∇ forecast==actual |Δ| 3.3e-14 [PASS] -> enables exact optimal-step: η*=10.0 loss 1.0807 vs naive η=10 loss 1.0807 (base 4.6598)
+  T4 CHEAP EXACT LAST-LAYER OPT (12 instrument-only steps, no forward/backprop): loss 4.6598 -> 0.0154; final forecast==actual |Δ| 1.4e-15 [PASS]
+
+================  gpt2-medium  — the instrument as a closed-form last-layer trainer  ================
+  T1 EXACT GRADIENT (no backprop): max|instr_grad - autograd| = 9.4e-16 [PASS]  (base loss 4.2342)
+  T2 EXACT LOSS (no full forward): |L_instr(ΔW) - actual| = 4.0e-15 [PASS]
+  T3 EXACT LINE SEARCH: loss along −∇ forecast==actual |Δ| 1.1e-16 [PASS] -> enables exact optimal-step: η*=18.8 loss 0.6160 vs naive η=10 loss 1.1627 (base 4.2342)
+  T4 CHEAP EXACT LAST-LAYER OPT (12 instrument-only steps, no forward/backprop): loss 4.2342 -> 0.0129; final forecast==actual |Δ| 1.2e-16 [PASS]
+
+================  gpt2-xl  — the instrument as a closed-form last-layer trainer  ================
+  T1 EXACT GRADIENT (no backprop): max|instr_grad - autograd| = 8.8e-17 [PASS]  (base loss 4.1553)
+  T2 EXACT LOSS (no full forward): |L_instr(ΔW) - actual| = 4.4e-16 [PASS]
+  T3 EXACT LINE SEARCH: loss along −∇ forecast==actual |Δ| 2.6e-15 [PASS] -> enables exact optimal-step: η*=20.3 loss 0.3199 vs naive η=10 loss 0.6449 (base 4.1553)
+  T4 CHEAP EXACT LAST-LAYER OPT (12 instrument-only steps, no forward/backprop): loss 4.1553 -> 0.0001; final forecast==actual |Δ| 5.1e-15 [PASS]
+
+==== CLOSED-FORM LAST-LAYER TRAINER SUMMARY ====
+          gpt2  T1 grad 3e-15  T2 loss 3e-14  T3 3e-14  T4 1e-15  | loss 4.660->0.015
+   gpt2-medium  T1 grad 9e-16  T2 loss 4e-15  T3 1e-16  T4 1e-16  | loss 4.234->0.013
+       gpt2-xl  T1 grad 9e-17  T2 loss 4e-16  T3 3e-15  T4 5e-15  | loss 4.155->0.000

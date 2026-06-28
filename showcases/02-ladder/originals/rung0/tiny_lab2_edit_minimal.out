@@ -1,0 +1,21 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+=== MINIMAL-EDIT CLASS (move 4): cost to flip each cell vs its margin; wire test ===
+  PREDICTION 2 (cost ∝ margin): corr(minimal-edit cost, margin) = +0.32  | corr(cost, margin/||key||) = +0.22
+  CHEAPEST to flip (weakly stored): [('eq2', 0.0, -7.7), ('eq2', 0.097, 5.2), ('eq5', 0.141, 15.8)]
+  DEAREST  to flip (robustly stored): [('eq6', 0.434, 14.3), ('eq6', 0.419, 13.9), ('eq6', 0.411, 14.1)]
+
+=== PREDICTION 1 (no wire): is the minimal edit DENSE? sparse-blade (top-k dims) cost penalty ===
+  mean participation ratio of the minimal-edit blade (the cell key) = 20.5 of 48  (SPARSE -> a wire!)
+  sparse-blade test on a robust cell eq7 (margin +16.8, full-blade cost 0.183):
+   k dims     cost  penalty x  flips?  cells rippled
+        1    0.319       1.7x     yes           4/55
+        2    0.260       1.4x     yes           4/55
+        4    0.235       1.3x     yes           4/55
+        8    0.211       1.2x     yes           4/55
+       16    0.195       1.1x     yes           4/55
+       48    0.183       1.0x     yes           4/55
+  -> sparse blades DO flip the cell (a near-wire, gentle cost penalty) BUT they RIPPLE many others — the FLIP is
+     localizable to ~1 dim, the SURGICAL flip is not (needs the dense minimal-ripple blade, move 1). The cost is
+     governed by the readout GEOMETRY (||dir||/||key||), NOT the margin (corr 0.32) — both predictions FALSIFIED.
+
+wrote edit_minimal.json

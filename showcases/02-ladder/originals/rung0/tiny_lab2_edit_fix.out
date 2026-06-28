@@ -1,0 +1,17 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+=== DERIVE the minimal-ripple blade (zero-ripple impossible: 62 cells span 48-dim) ===
+  firing c_p on the fragile cells [0.0002, 0.0002] (equal by constraint); RMS c_p on the other 62 = 0.0000  (ripple ∝ c_p_other / c_p_frag = 0.010)
+
+=== SOLVE the value (exact, no model search): minimal scale s=0.25 on the worst cell (4, 2); value = (s/c_p)*(U[3]-U[1]) ===
+
+=== PRE-REGISTER (predict_edit_collateral, exact from-weights, BEFORE applying) ===
+  predicted margin(3-1) change: fragile [((0, 2), 8.23), ((4, 2), 10.75)]; MAX |change| on the other 62 = 6.24e-01
+  PREDICTION: (0,2) margin +5.2->+13.4; (4,2) -7.7->+3.0; both -> 3 wins; 62 others: ZERO change.
+
+=== VERIFY (applied the rank-one edit) ===
+  fragile cells fixed: True  ([((0, 2), 3, '->', 3, 'want', 3), ((4, 2), 1, '->', 3, 'want', 3)])
+  the other 62 cells' ARGMAX unchanged: 62/62 ; MAX actual margin-RIPPLE on them: 0.62 (vs their margin slack ~+13 -> below slack, no flips)
+  PRE-REGISTER vs ACTUAL on the fragile margins: (0, 2) pred +13.4 == actual +13.4; (4, 2) pred +3.0 == actual +3.0
+
+  -> the edit was DERIVED (minimal-ripple blade + exact value-solve, NO search), PRE-REGISTERED (exact, predict_edit_collateral), and EFFECTIVELY SURGICAL — fixes both defects, no argmax flips on the other 62. Zero-ripple was IMPOSSIBLE (62 cells span 48-dim) -> the minimal-ripple edit is the right calculus. Knowing the model upside down -> changing it effectively.
+wrote edit_fix.json

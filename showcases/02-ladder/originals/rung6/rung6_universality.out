@@ -1,0 +1,9 @@
+=== rung 6 UNIVERSALITY (3 fresh from-scratch seeds) ===
+  seed | 4-task acc |       value-wtd reduce | mlp2-abl m3 | Q marker-inv (cos)
+    11 |      1.000 | h1.2 gap +0.07           |       0.780 |              1.000
+    22 |      1.000 | h1.1 gap +0.77  <-WELDED |       1.000 |              0.997
+    33 |      1.000 | h1.0 gap +0.54  <-WELDED |       1.000 |              0.999
+
+  read: value-weighted reduce (gap>0.3) + Q marker-invariant (cos~1) across seeds = UNIVERSAL (the welded
+  windowed-value softmax + K-comp routing is the TASK's solution). mlp2-abl high = dispensable-backup universal;
+  which head / exact dispensability = instance-variable realization.

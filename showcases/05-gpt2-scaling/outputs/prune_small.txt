@@ -1,0 +1,7 @@
+
+================  gpt2  — loss-aware pruning forecast  ================
+  base loss 4.65984; forecast exact loss cost of pruning each of 48 components (MLPs + heads in layers [0, 6, 11]):
+     cheapest to prune: [('mlp8', -0.0762), ('h0.6', -0.0458), ('h0.11', -0.0418)]
+     costliest to prune: [('h0.7', 0.8589), ('h0.10', 1.249), ('mlp0', 2.4914)]
+  prune the 12 cheapest as a SET: FORECAST Δloss -0.13083 (vs naive sum-of-singles -0.29128 -> interactions), ACTUAL -0.13083  |Δ| 1.8e-15 [EXACT]
+  -> the exact loss of pruning the set is known BEFORE pruning (WITHIN budget 0.2); chosen without running the pruned model.

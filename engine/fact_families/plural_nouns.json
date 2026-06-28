@@ -1,0 +1,14 @@
+{
+  "family": "plural_nouns",
+  "note": "NON-FACTUAL: morphological (irregular plurals — a transformation of the input word, not a stored fact). Tests the framework on a rule/transformation relation. Single-token singular nouns; plurals mostly single-token (the runner uses the first answer token).",
+  "facts": [
+    {"prompt": "The plural of mouse is", "target": " mice"},
+    {"prompt": "The plural of foot is", "target": " feet"},
+    {"prompt": "The plural of tooth is", "target": " teeth"},
+    {"prompt": "The plural of man is", "target": " men"},
+    {"prompt": "The plural of woman is", "target": " women"},
+    {"prompt": "The plural of goose is", "target": " geese"},
+    {"prompt": "The plural of child is", "target": " children"},
+    {"prompt": "The plural of person is", "target": " people"}
+  ]
+}

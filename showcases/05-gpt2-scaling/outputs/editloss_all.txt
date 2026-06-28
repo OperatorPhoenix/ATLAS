@@ -1,0 +1,24 @@
+
+================  gpt2  — forecast an edit's EXACT collateral loss before applying  ================
+  edit: Kremlin->Moscow rank 5 -> (applies a rank-one mlp11 blade edit, s=2.50)
+  held-out text                    | base loss | FORECAST post-edit | ACTUAL post-edit | Δloss(cost) | |fc-actual|
+  general text                     |   4.16354 |            4.16400 |          4.16400 |    +0.00046 | 8.0e-15 [EXACT]
+  related fact (Eiffel->Paris)     |   2.33100 |            2.33071 |          2.33071 |    -0.00029 | 2.7e-15 [EXACT]
+  unrelated fact (capital)         |   3.02380 |            3.02349 |          3.02349 |    -0.00030 | 1.2e-14 [EXACT]
+  -> the edit's exact collateral loss cost on each held-out text is KNOWN before applying (budget-able, gate-able).
+
+================  gpt2-medium  — forecast an edit's EXACT collateral loss before applying  ================
+  edit: Kremlin->Moscow rank 2 -> (applies a rank-one mlp23 blade edit, s=2.00)
+  held-out text                    | base loss | FORECAST post-edit | ACTUAL post-edit | Δloss(cost) | |fc-actual|
+  general text                     |   3.95726 |            3.95684 |          3.95684 |    -0.00042 | 8.4e-15 [EXACT]
+  related fact (Eiffel->Paris)     |   2.11840 |            2.11653 |          2.11653 |    -0.00187 | 9.8e-15 [EXACT]
+  unrelated fact (capital)         |   2.74691 |            2.74703 |          2.74703 |    +0.00013 | 5.3e-15 [EXACT]
+  -> the edit's exact collateral loss cost on each held-out text is KNOWN before applying (budget-able, gate-able).
+
+================  gpt2-xl  — forecast an edit's EXACT collateral loss before applying  ================
+  edit: Kremlin->Moscow rank 2 -> (applies a rank-one mlp47 blade edit, s=2.25)
+  held-out text                    | base loss | FORECAST post-edit | ACTUAL post-edit | Δloss(cost) | |fc-actual|
+  general text                     |   3.94501 |            3.94522 |          3.94522 |    +0.00021 | 1.3e-15 [EXACT]
+  related fact (Eiffel->Paris)     |   2.03029 |            2.03044 |          2.03044 |    +0.00015 | 4.4e-16 [EXACT]
+  unrelated fact (capital)         |   2.75783 |            2.75670 |          2.75670 |    -0.00113 | 1.3e-15 [EXACT]
+  -> the edit's exact collateral loss cost on each held-out text is KNOWN before applying (budget-able, gate-able).

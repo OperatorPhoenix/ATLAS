@@ -1,0 +1,11 @@
+=== rung 2 EDIT — manipulate the levers, PRE-REGISTERED; SEL=[3, 3, 2, 2, 1, 5, 4, 1] ===
+
+  rung-2 register support (per-position block-1 s-variance): [2.85 2.33 2.59 1.67 0.98 0.15 0.06] -> REG positions [0, 1, 2, 3, 4]
+
+E1 POINTER-SWAP (rung-2 register support): PRE-REGISTER content[SEL[s1]], all 56 ordered pairs
+  -> 56/56 re-point exactly
+
+E2 SPRAY DISPENSABLE (recon_forward, mlp1+mlp2 ZEROED — the carve-out, no ablation): PRE-REGISTER answer survives
+  answer correct per selector with mlp1+mlp2 removed: [1, 1, 1, 1, 1, 1, 1, 1] -> 8/8 survive
+
+RUNG-2 EDIT: E1 pointer-swap transfers True (56/56); E2 spray dispensable True (8/8 with mlp1+mlp2 zeroed). The levers manipulated + the carve-out confirms the fan — every claim pre-registered.

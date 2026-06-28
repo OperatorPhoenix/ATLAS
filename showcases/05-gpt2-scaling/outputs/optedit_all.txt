@@ -1,0 +1,20 @@
+
+================  gpt2  — DESIGN the loss-minimal safe edit (solve from scratch)  ================
+  DESIGNED edit: Kremlin->Moscow rank 5 -> 0 (FIXED); margin +1.70 (target ≥ 1.0)
+  protected-set total |Δloss| (the safety metric): DESIGNED 0.00008 (forecast) == 0.00008 (actual), |Δ| 2.5e-14 [EXACT]
+  vs heuristic BLADE (⊥ subject keys, not general text): blade protected |Δloss| 0.00352  -> designed edit is LOWER (better) on the protected set
+
+================  gpt2-medium  — DESIGN the loss-minimal safe edit (solve from scratch)  ================
+  DESIGNED edit: Kremlin->Moscow rank 2 -> 0 (FIXED); margin +19.28 (target ≥ 1.0)
+  protected-set total |Δloss| (the safety metric): DESIGNED 0.00179 (forecast) == 0.00179 (actual), |Δ| 1.4e-14 [EXACT]
+  vs heuristic BLADE (⊥ subject keys, not general text): blade protected |Δloss| 0.00341  -> designed edit is LOWER (better) on the protected set
+
+================  gpt2-xl  — DESIGN the loss-minimal safe edit (solve from scratch)  ================
+  DESIGNED edit: Kremlin->Moscow rank 2 -> 0 (FIXED); margin +33.89 (target ≥ 1.0)
+  protected-set total |Δloss| (the safety metric): DESIGNED 0.00039 (forecast) == 0.00039 (actual), |Δ| 3.6e-15 [EXACT]
+  vs heuristic BLADE (⊥ subject keys, not general text): blade protected |Δloss| 0.00051  -> designed edit is LOWER (better) on the protected set
+
+==== OPTIMAL SAFE EDIT SUMMARY ====
+          gpt2  fixed True  designed protected|Δloss| 0.00008 vs blade 0.00352  (forecast exact 3e-14)
+   gpt2-medium  fixed True  designed protected|Δloss| 0.00179 vs blade 0.00341  (forecast exact 1e-14)
+       gpt2-xl  fixed True  designed protected|Δloss| 0.00039 vs blade 0.00051  (forecast exact 4e-15)

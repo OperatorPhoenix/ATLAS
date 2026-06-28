@@ -1,0 +1,36 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+=== (A) SELECTOR KNOB (scale mlp1): predict each cell's flip-α from the margin decomposition, verify ===
+  cells PREDICTED to flip as the selector weakens (α_flip = −rest/mlp1_contrib), ranked by α_flip:
+   cell  margin  mlp1_c   rest | pred α_flip actual α_flip
+    oq7   +15.5   +26.2  -10.7 |        0.41          0.52
+    oq7   +16.1   +26.3  -10.3 |        0.39          0.52
+    oq7   +16.1   +26.4  -10.3 |        0.39          0.52
+    oq7   +16.0   +26.1  -10.0 |        0.38          0.52
+    oq3   +15.1   +22.6   -7.4 |        0.33          0.32
+    eq2    +5.2    +7.7   -2.5 |        0.33          0.30
+    oq3   +14.6   +21.6   -7.0 |        0.33          0.30
+    oq3   +15.0   +21.6   -6.5 |        0.30          0.30
+    oq3   +15.1   +21.6   -6.5 |        0.30          0.30
+    oq5   +15.6   +19.3   -3.8 |        0.20          0.38
+    eq4   +14.5   +17.7   -3.1 |        0.18          0.25
+    oq5   +15.6   +18.8   -3.2 |        0.17          0.35
+    oq5   +15.5   +18.4   -2.9 |        0.16          0.32
+    oq5   +15.5   +18.4   -2.9 |        0.16          0.35
+    eq4   +15.2   +17.9   -2.8 |        0.15          0.22
+    eq4   +15.5   +18.1   -2.6 |        0.14          0.22
+    eq4   +15.9   +18.2   -2.3 |        0.12          0.25
+    eq0   +14.8   +16.0   -1.2 |        0.07          0.05
+    eq0   +15.1   +16.3   -1.2 |        0.07          0.12
+    eq0   +14.7   +15.7   -1.0 |        0.06          0.05
+    eq0   +14.9   +15.9   -1.0 |        0.06          0.07
+  cells that STAY correct with the selector fully OFF (α=0, rest>0 — mlp0+residual hold them): 16/56
+  -> the additive decomposition predicts the selector-scaling thresholds with corr(pred, actual α_flip) = +0.85 (approximate, NOT exact)
+     the prediction's ERROR tracks |mlp1_contrib| (corr +0.30) = the σ-RESCALING (faithfulness law: the
+     additive read of a LARGE factor doesn't exactly predict scaling it; the exact prediction needs the equation).
+
+=== (B) GENERATOR KNOB (scale mlp0): fails DIFFERENTLY — at α=0 the model COPIES q (no candidates) ===
+  mlp0 OFF (α=0): every cell COPIES q -> True  (the generator gone => no candidate field)
+  mlp1 OFF (α=0): every cell copies q -> False  (selector gone but candidates remain => NOT copy-q)
+  -> SEPARABLE: removing the GENERATOR collapses to copy-q (no candidates); removing the SELECTOR does NOT (the candidate field survives, the model picks among it) — two distinct failure modes for the two factors.
+
+wrote edit_factor.json

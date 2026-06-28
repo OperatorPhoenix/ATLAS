@@ -1,0 +1,14 @@
+{
+  "family": "country_currencies",
+  "note": "A harder country attribute (currency). GPT-2's currency knowledge is weaker, so expect lower ranks / some DISTRIBUTED verdicts -> a robustness/contrast family: does the certificate close when the model is unsure? Single-token countries -> length-matched; the runner uses the first answer token.",
+  "facts": [
+    {"prompt": "The currency of Japan is the", "target": " yen"},
+    {"prompt": "The currency of Britain is the", "target": " pound"},
+    {"prompt": "The currency of Russia is the", "target": " ruble"},
+    {"prompt": "The currency of India is the", "target": " rupee"},
+    {"prompt": "The currency of Mexico is the", "target": " peso"},
+    {"prompt": "The currency of Korea is the", "target": " won"},
+    {"prompt": "The currency of China is the", "target": " yuan"},
+    {"prompt": "The currency of Israel is the", "target": " shekel"}
+  ]
+}

@@ -1,0 +1,8 @@
+
+================  gpt2-xl  (dtype=float64, pass tol 1e-08)  ================
+  arch: L=48  heads=25  d=1600  vocab=50257  | load 2.2s
+  (1) SUBSTRATE CERTIFY   max|recon - model| = 1.14e-13   [PASS]   (4 prompts, 4.9s)
+  (2) FAN GATE-R  'When John and Mary went to the store, John gave a drink to' -> Mary vs John: logit_diff=+2.7770  residual=-2.66e-15  (1298 signed components)
+  (2) FAN GATE-R  'The capital of France is' -> Paris vs London: logit_diff=+5.2151  residual=-8.88e-16  (1298 signed components)
+  (2) FAN GATE-R worst |residual| = 2.66e-15   [PASS]
+  VERDICT: gpt2-xl identity gates GREEN  (native, no field tools; certify + GATE-R are size-independent identities).

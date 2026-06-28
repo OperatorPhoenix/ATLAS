@@ -1,0 +1,5 @@
+
+================  gpt2  — DESIGN the loss-minimal safe edit (solve from scratch)  ================
+  DESIGNED edit: Kremlin->Moscow rank 5 -> 0 (FIXED); margin +1.70 (target ≥ 1.0)
+  protected-set total |Δloss| (the safety metric): DESIGNED 0.00008 (forecast) == 0.00008 (actual), |Δ| 2.5e-14 [EXACT]
+  vs heuristic BLADE (⊥ subject keys, not general text): blade protected |Δloss| 0.00352  -> designed edit is LOWER (better) on the protected set

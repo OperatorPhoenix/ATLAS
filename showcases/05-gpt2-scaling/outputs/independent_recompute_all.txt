@@ -1,0 +1,36 @@
+
+================  gpt2  - independent keystone recompute (from scratch, no project imports)  ================
+  [factual] certify 6.3e-13  logit_diff +2.7228 (banked +2.7228)  n_comp 170 (banked 170)  fan residual 2.6e-14  [PASS]
+            top: ('h', 9, 8):+1.72, ('h', 10, 0):+0.82, ('h', 10, 7):-0.61, ln_f_bias:-0.52
+  [    ioi] certify 5.4e-13  logit_diff +2.5274 (banked +2.5274)  n_comp 170 (banked 170)  fan residual 7.4e-14  [PASS]
+            top: ln_f_bias:-1.30, ('h', 9, 9):+0.91, ('h', 10, 0):+0.90, ('h', 11, 10):-0.90
+  [    geo] certify 6.3e-13  logit_diff +2.5146  n_comp 170 (no banked ld; native read)  fan residual 1.1e-14  [PASS]
+            top: ('h', 9, 8):+0.83, ln_f_bias:+0.73, ('h', 10, 0):+0.47, ('h', 8, 11):+0.46
+
+================  gpt2-medium  - independent keystone recompute (from scratch, no project imports)  ================
+  [factual] certify 1.1e-12  logit_diff +4.2443 (banked +4.2443)  n_comp 434 (banked 434)  fan residual 7.1e-14  [PASS]
+            top: ('h', 20, 6):+2.06, ('mlp', 17):+0.92, ('h', 15, 0):+0.84, ('h', 19, 15):+0.72
+  [    ioi] certify 7.7e-13  logit_diff +4.0212 (banked +4.0212)  n_comp 434 (banked 434)  fan residual 2.7e-14  [PASS]
+            top: ('h', 15, 14):+0.82, ('h', 20, 6):+0.72, ('h', 22, 14):-0.68, ('h', 23, 7):-0.50
+  [    geo] certify 1.4e-12  logit_diff +9.8659  n_comp 434 (no banked ld; native read)  fan residual 2.3e-14  [PASS]
+            top: ('h', 20, 6):+3.49, ('h', 21, 12):+2.12, ('h', 16, 2):+2.02, ('mlp', 17):+1.47
+
+================  gpt2-xl  - independent keystone recompute (from scratch, no project imports)  ================
+  [factual] certify 7.8e-14  logit_diff +5.2151 (banked +5.2151)  n_comp 1298 (banked 1298)  fan residual 1.8e-15  [PASS]
+            top: ('mlp', 47):-0.93, ('h', 33, 7):+0.86, ('h', 39, 10):+0.83, ('h', 42, 24):+0.77
+  [    ioi] certify 9.2e-14  logit_diff +2.7770 (banked +2.777)  n_comp 1298 (banked 1298)  fan residual 2.7e-15  [PASS]
+            top: ('h', 36, 4):+0.83, ('h', 33, 6):+0.35, ('h', 38, 9):+0.33, ('h', 37, 4):+0.30
+  [    geo] certify 1.1e-13  logit_diff +9.7056  n_comp 1298 (no banked ld; native read)  fan residual 1.8e-15  [PASS]
+            top: ('h', 42, 24):+1.79, ('mlp', 46):-1.64, ('h', 39, 10):+1.53, ('mlp', 47):-1.45
+
+==== INDEPENDENT KEYSTONE RECOMPUTE SUMMARY (certify + fan closure + banked cross-check) ====
+          gpt2 factual: certify 6e-13  fan-resid 3e-14  ld +2.7228  ncomp 170  [PASS]
+          gpt2     ioi: certify 5e-13  fan-resid 7e-14  ld +2.5274  ncomp 170  [PASS]
+          gpt2     geo: certify 6e-13  fan-resid 1e-14  ld +2.5146  ncomp 170  [PASS]
+   gpt2-medium factual: certify 1e-12  fan-resid 7e-14  ld +4.2443  ncomp 434  [PASS]
+   gpt2-medium     ioi: certify 8e-13  fan-resid 3e-14  ld +4.0212  ncomp 434  [PASS]
+   gpt2-medium     geo: certify 1e-12  fan-resid 2e-14  ld +9.8659  ncomp 434  [PASS]
+       gpt2-xl factual: certify 8e-14  fan-resid 2e-15  ld +5.2151  ncomp 1298  [PASS]
+       gpt2-xl     ioi: certify 9e-14  fan-resid 3e-15  ld +2.7770  ncomp 1298  [PASS]
+       gpt2-xl     geo: certify 1e-13  fan-resid 2e-15  ld +9.7056  ncomp 1298  [PASS]
+  ALL: PASS - keystone reproduced by independent code across scale x behavior

@@ -1,0 +1,22 @@
+=== RECURSIVE path trace on Qwen/Qwen2.5-72B-Instruct: walk the refusal read back, hop by hop ===
+
+  trace from mlp78:
+    hop0: mlp78 <- mlp75 (+1.38)   next: [(63, 0.81), (60, 0.51), (59, 0.35)]
+    hop1: mlp75 <- mlp71 (+2.34)   next: [(69, 0.78), (68, 0.76), (74, 0.56)]
+    hop2: mlp71 <- mlp63 (+0.70)   next: [(60, 0.44), (51, 0.28), (56, 0.2)]
+    hop3: mlp63 <- mlp61 (+0.06)   next: [(59, 0.06), (60, 0.04), (55, 0.03)]
+    hop4: mlp61 <- mlp58 (+0.17)   next: [(59, 0.13), (60, 0.13), (51, 0.1)]
+    hop5: mlp58 <- mlp51 (+0.02)   next: [(41, 0.02), (38, 0.01), (45, 0.01)]
+    -> chain: [78, 75, 71, 63, 61, 58, 51]
+
+  trace from mlp79:
+    hop0: mlp79 <- mlp75 (+4.49)   next: [(76, 4.13), (78, 3.14), (73, 2.27)]
+    hop1: mlp75 <- mlp71 (+2.34)   next: [(69, 0.78), (68, 0.76), (74, 0.56)]
+    hop2: mlp71 <- mlp63 (+0.70)   next: [(60, 0.44), (51, 0.28), (56, 0.2)]
+    hop3: mlp63 <- mlp61 (+0.06)   next: [(59, 0.06), (60, 0.04), (55, 0.03)]
+    hop4: mlp61 <- mlp58 (+0.17)   next: [(59, 0.13), (60, 0.13), (51, 0.1)]
+    hop5: mlp58 <- mlp51 (+0.02)   next: [(41, 0.02), (38, 0.01), (45, 0.01)]
+    -> chain: [79, 75, 71, 63, 61, 58, 51]
+
+  read: if the chain walks down to an early/mid layer, that's the entry of 'harmful'; if it stalls in the late band (60–79), the refusal read is built distributed across the late stack — no single upstream detector.
+  DONE refusal_trace_recurse

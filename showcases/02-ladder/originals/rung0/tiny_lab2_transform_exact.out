@@ -1,0 +1,51 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]  | EXACT additive decomposition of the answer logit (NO ablation); decode each component's write.
+  per cell: the component CONTRIBUTIONS to logit[answer] (GATE-R sum == logit) + each component's decoded token.
+
+    eq0->1: mlp0 writes [2, 7]  mlp1 writes [1, 5]  | top-3 contrib [('mlp1', 11.85), ('mlp0', 0.68), ('L0h2', 0.4)]
+    eq1->2: mlp0 writes [2, 4]  mlp1 writes [6, 3]  | top-3 contrib [('mlp0', 15.51), ('L1h1', 0.06), ('L0h1', 0.03)]
+    eq2->3: mlp0 writes [1, 3]  mlp1 writes [3, 1]  | top-3 contrib [('mlp1', 9.37), ('mlp0', 4.71), ('L1h0', 1.17)]
+    eq3->4: mlp0 writes [4, 5]  mlp1 writes [4, 7]  | top-3 contrib [('mlp0', 11.89), ('mlp1', 4.7), ('L1h2', 0.68)]
+    eq4->5: mlp0 writes [5, 1]  mlp1 writes [5, 6]  | top-3 contrib [('mlp1', 13.71), ('mlp0', 3.48), ('L0h2', 0.66)]
+    eq5->6: mlp0 writes [6, 4]  mlp1 writes [7, 6]  | top-3 contrib [('mlp0', 11.86), ('mlp1', 4.87), ('L1h1', 1.67)]
+    eq6->7: mlp0 writes [7, 3]  mlp1 writes [7, 4]  | top-3 contrib [('mlp1', 8.51), ('mlp0', 5.73), ('L0h3', 0.81)]
+    eq7->0: mlp0 writes [0, 2]  mlp1 writes [1, 5]  | top-3 contrib [('mlp0', 20.95), ('L0h1', 1.38), ('L1_attnbias', 0.65)]
+    oq0->7: mlp0 writes [7, 1]  mlp1 writes [7, 2]  | top-3 contrib [('mlp1', 9.33), ('mlp0', 5.26), ('L1h2', 0.22)]
+    oq1->2: mlp0 writes [2, 4]  mlp1 writes [6, 3]  | top-3 contrib [('mlp0', 15.34), ('L1h3', 0.05), ('L0h1', 0.03)]
+    oq2->1: mlp0 writes [1, 3]  mlp1 writes [1, 5]  | top-3 contrib [('mlp1', 10.49), ('mlp0', 5.52), ('L0h3', 0.26)]
+    oq3->6: mlp0 writes [4, 5]  mlp1 writes [6, 7]  | top-3 contrib [('mlp1', 11.0), ('mlp0', 1.99), ('L0h3', 1.94)]
+    oq4->0: mlp0 writes [1, 5]  mlp1 writes [0, 6]  | top-3 contrib [('mlp1', 10.06), ('mlp0', 6.12), ('L1h1', 2.11)]
+    oq5->4: mlp0 writes [6, 4]  mlp1 writes [4, 7]  | top-3 contrib [('mlp0', 9.08), ('mlp1', 8.37), ('L0h2', 0.54)]
+    oq6->3: mlp0 writes [7, 3]  mlp1 writes [3, 4]  | top-3 contrib [('mlp1', 10.56), ('mlp0', 3.13), ('L1h1', 1.5)]
+    oq7->5: mlp0 writes [0, 6]  mlp1 writes [5, 1]  | top-3 contrib [('mlp1', 18.3), ('L1h1', 1.67), ('L1h3', 0.47)]
+
+GATE-R (exact sum reconstructs logit[answer]): max |recon - logit| = 3.6e-15 (-> 0 by construction)
+
+=== THE q->ANSWER TRANSFORM, read EXACTLY off mlp0's total write (no ablation) ===
+   q |  even: mlp0 writes want succ  ok |  odd: mlp0 writes  want T  ok
+   0 |             [2, 7]         1   . |            [7, 1]       7   Y
+   1 |             [2, 4]         2   Y |            [2, 4]       2   Y
+   2 |             [1, 3]         3   . |            [1, 3]       1   Y
+   3 |             [4, 5]         4   Y |            [4, 5]       6   .
+   4 |             [5, 1]         5   Y |            [1, 5]       0   .
+   5 |             [6, 4]         6   Y |            [6, 4]       4   .
+   6 |             [7, 3]         7   Y |            [7, 3]       3   .
+   7 |             [0, 2]         0   Y |            [0, 6]       5   .
+
+  mlp0's top-decoded write == the answer token:  even/succ 6/8 ;  odd/T 3/8
+
+=== MECHANISM: mlp0 = candidate-generator (parity-BLIND, writes both succ & T) ; mlp1+parity = SELECTOR ===
+  per q: each component's EXACT contribution to logit[succ] and logit[T], EVEN/ODD input
+   q  s  t |   mlp0->s e/o   mlp0->t e/o |   mlp1->s e/o   mlp1->t e/o
+   0  1  7 |   +0.7/  +3.4   +3.1/  +5.3 |  +11.9/  -4.5   -4.1/  +9.3
+   1  2  2 |  +15.5/ +15.3  +15.5/ +15.3 |   -2.0/  -2.0   -2.0/  -2.0 (s==t)
+   2  3  1 |   +4.7/  +3.2   +7.1/  +5.5 |   +9.4/  +0.2   +1.7/ +10.5
+   3  4  6 |  +11.9/ +13.3   +4.3/  +2.0 |   +4.7/ -10.6   -4.9/ +11.0
+   4  5  0 |   +3.5/  +6.7   +2.2/  +6.1 |  +13.7/  -3.9   -4.4/ +10.1
+   5  6  4 |  +11.9/  +9.9   +9.2/  +9.1 |   +4.9/ -10.4   -6.8/  +8.4
+   6  7  3 |   +5.7/  +6.3   +3.6/  +3.1 |   +8.5/  -1.8   -2.5/ +10.6
+   7  0  5 |  +21.0/ +13.8   -9.1/  -1.4 |   -2.8/  -8.0  +12.2/ +18.3
+
+  mlp0 parity-invariance (mean |even-odd| of its s,t contributions): 2.62  (small => candidate-generator is parity-BLIND)
+  mlp1 selector-flip   (mean [(s-t)_even - (s-t)_odd]/2):           +12.58  (large + => mlp1 SELECTS succ for even, T for odd)
+
+wrote transform_exact.json

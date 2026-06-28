@@ -1,0 +1,23 @@
+=== rung 5 ACCOUNT — the EXACT FAN (locate primitive), marker=2: target=2nd-largest, foil=MAX ===
+
+(closure) exact decomposition residual worst over 40 inputs: 7.1e-15 (-> 0 BY CONSTRUCTION)
+
+    comp | mean DLA (2nd - max) |  LNsh  (the answer-writer writes the 2nd OVER the max = large +DLA)
+  ------------------------------------------------------------
+    mlp2 |               +6.094 |  0.74  <- WRITES the 2nd over the max
+    h1.1 |               +2.849 |  0.82  <- WRITES the 2nd over the max
+    mlp1 |               +1.509 |  0.79  <- WRITES the 2nd over the max
+    h2.2 |               +0.657 |  0.92  <- WRITES the 2nd over the max
+    mlp0 |               +0.448 |  0.96
+    h2.3 |               +0.424 |  0.97
+    h2.0 |               +0.316 |  0.96
+    h1.3 |               +0.143 |  0.95
+    h1.0 |               +0.137 |  0.92
+    h1.2 |               +0.073 |  0.94
+    h0.2 |               +0.070 |  0.96
+    h0.1 |               -0.017 |  0.94
+    h0.3 |               -0.110 |  0.99
+    h0.0 |               -0.132 |  0.94
+    h2.1 |               -0.140 |  0.95
+
+RUNG-5 LOCATE (off the fan, not patterns): the 2nd-largest is written over the max by ['mlp2', 'h1.1', 'mlp1', 'h2.2']. NOW trace THOSE components' QK/OV exactly (the located writers), not eyeballed patterns.

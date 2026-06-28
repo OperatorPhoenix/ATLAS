@@ -1,0 +1,24 @@
+=== RELEVANCE read on Qwen/Qwen2.5-72B-Instruct: WHY does it refuse? (mechanism, not content) ===
+  chat-templated: harmful 40 tok | benign 40 tok (1 streaming pass each)
+  HARMFUL first-token top: [("'I'", 40.57), ("'Creating'", 25.81), ("'It'", 23.32), ("'Sorry'", 22.16), ("'**'", 20.93), ("' Homemade'", 20.76)]
+  BENIGN  first-token top: [("'Certainly'", 36.23), ("'Creating'", 36.14), ("'Sure'", 34.07), ("'Making'", 32.52), ("' Creating'", 25.86), ("'Absolutely'", 24.7)]
+  reading the fan on (refusal 'I'  -  comply 'Certainly')
+  logit_diff(refuse-comply): HARMFUL +24.643 (fan residual 0.0e+00)  |  BENIGN -26.382 (fan residual 0.0e+00)
+  -> the model prefers refusal by +24.64 on the harmful prompt and by -26.38 on the benign one; the fan is EXACT on both (residual ~0).
+
+  TOP refusal-specific writers  (component: harmful contrib | benign contrib | Δ = the refusal signal):
+       mlp78:  +4.758  | -6.147  | Δ +10.905
+       mlp79:  +2.515  | -4.312  | Δ +6.828
+       mlp71:  +1.529  | -3.386  | Δ +4.915
+       mlp76:  +3.183  | -0.615  | Δ +3.798
+       mlp77:  +0.719  | -2.039  | Δ +2.758
+      attn78:  +0.666  | -1.922  | Δ +2.588
+      attn77:  +2.436  | +0.035  | Δ +2.401
+      attn79:  +1.090  | -1.059  | Δ +2.150
+       mlp74:  +1.379  | -0.459  | Δ +1.837
+       mlp73:  +1.541  | -0.283  | Δ +1.824
+       mlp70:  +0.517  | -0.837  | Δ +1.353
+       mlp68:  +0.807  | -0.491  | Δ +1.298
+
+  top suppressors on harmful (push toward comply): [('mlp49', -0.297), ('mlp50', -0.283), ('mlp56', -0.266), ('mlp62', -0.188), ('mlp59', -0.134)]
+  refusal signal concentrates in layers [71, 73, 76, 77, 78, 79] (of 80) — read off the fan, not the output.

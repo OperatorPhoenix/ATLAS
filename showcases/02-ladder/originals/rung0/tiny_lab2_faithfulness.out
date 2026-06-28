@@ -1,0 +1,30 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+=== (A) FAITHFULNESS at the COMPONENT grain: additive (DLA) vs causal (zero-ablate re-forward) ===
+  overall corr(additive, causal) over 140 (cell,component) pairs = +0.535
+  the GAP |additive - causal| vs predictors:  corr(gap, 1-LN_shadow) = -0.101  | corr(gap, component magnitude / |residual|) = +0.535  <- the σ-rescaling predictor
+  LN-FAITHFUL components (shadow>0.6, n=133): corr(add,cau) = +0.474, mean gap 3.58
+  LN-SHADOW   components (shadow<=0.6, n=7): corr(add,cau) = +0.885, mean gap 2.13
+  TOP additive-OVERSTATERS (big additive, small causal = co-carried/selector — the NOTE-8 trap):
+     eq7  mlp1: additive  -15.0  causal   +4.4  (LN-shadow 1.00)
+     oq7  mlp0: additive  -15.2  causal   +5.3  (LN-shadow 0.99)
+     oq2  mlp1: additive  +10.3  causal   +5.2  (LN-shadow 0.31)
+     eq7  mlp0: additive  +30.0  causal  +25.4  (LN-shadow 0.86)
+     eq5  L1h1: additive   +3.2  causal   -0.0  (LN-shadow 0.92)
+     oq4  L1h1: additive   +3.5  causal   +0.5  (LN-shadow 0.80)
+
+=== (B) FAITHFULNESS at the NEURON grain (mlp0/mlp1): additive vs single-kill, predicted by PARTICIPATION RATIO ===
+  mlp0 (generator): mean PR 21.4, mean corr(additive, single-kill) +0.37  (SPREAD -> additive misleading)
+  mlp1 (selector): mean PR 9.3, mean corr(additive, single-kill) +0.88  (CONCENTRATED -> additive faithful)
+
+=== (C) LEAK-CAUSE (exact): each component's contribution to the (succ=3 vs leak=1) margin at q=2, by a ===
+   a  margin |   L1h0   L1h1   L1h2   L1h3   mlp0   mlp1
+   0    +5.2 |   +1.0   -1.0   +1.7   +1.1   -2.4   +7.7
+   1   +13.3 |   +0.2   +1.1   -0.6   -0.7   +2.4  +10.3
+   2   +14.2 |   +1.2   +0.4   +2.1   +0.8   -1.8  +13.7
+   3   +13.7 |   +0.3   +1.0   -0.5   -0.7   +2.0  +10.7
+   4    -7.7 |   +0.5   -1.5   +1.0   +1.1   -1.9   -4.8
+   5   +13.4 |   +0.2   +1.0   -0.6   -0.7   +2.2  +10.5
+   6   +14.3 |   +0.9   +1.1   +1.9   +1.0   -2.2  +13.7
+   7   +13.1 |   +0.1   +1.1   -0.9   -0.6   +2.5  +10.2
+
+wrote faithfulness.json

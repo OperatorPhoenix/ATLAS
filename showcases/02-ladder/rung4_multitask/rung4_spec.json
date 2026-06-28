@@ -1,0 +1,91 @@
+{
+ "rung": 4,
+ "design": "multi-task sharing (marker-gated two-map pointer-dereference)",
+ "function": "ans(X)=X[ SEL_A[s] if m==0 else SEL_B[s] ]  (X=[m,s,c1..c5,r])",
+ "T_A": [
+  7,
+  2,
+  1,
+  6,
+  0,
+  4,
+  3,
+  5
+ ],
+ "SEL_A": [
+  4,
+  4,
+  3,
+  3,
+  2,
+  6,
+  5,
+  2
+ ],
+ "SEL_B": [
+  4,
+  4,
+  3,
+  3,
+  4,
+  3,
+  2,
+  4
+ ],
+ "agree_set": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "differ_set": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "n_content": 5,
+ "content_pos": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "content_space": 32768,
+ "n_params": 23088,
+ "marker_pos": 0,
+ "selector_pos": 1,
+ "read_pos": 7,
+ "answer_key": "router multi-duty (marker-read) on DIFFER set only; copy organ SHARED across both tasks",
+ "config": {
+  "vocab_size": 8,
+  "n_positions": 8,
+  "n_embd": 32,
+  "n_layer": 3,
+  "n_head": 4,
+  "n_inner": 48
+ },
+ "fresh_content_acc": 1.0,
+ "acc_taskA_m0": 1.0,
+ "acc_taskB_m1": 1.0,
+ "per_cell_acc": {
+  "m0s0": 1.0,
+  "m0s1": 1.0,
+  "m0s2": 1.0,
+  "m0s3": 1.0,
+  "m0s4": 1.0,
+  "m0s5": 1.0,
+  "m0s6": 1.0,
+  "m0s7": 1.0,
+  "m1s0": 1.0,
+  "m1s1": 1.0,
+  "m1s2": 1.0,
+  "m1s3": 1.0,
+  "m1s4": 1.0,
+  "m1s5": 1.0,
+  "m1s6": 1.0,
+  "m1s7": 1.0
+ },
+ "recipe": "seed1/AdamW2e-3/8000/batch256"
+}

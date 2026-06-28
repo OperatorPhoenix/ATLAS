@@ -1,0 +1,4 @@
+=== SwiGLU trace formula — planted ground-truth validation (check-55 analog) ===
+  cos(R_out, planted read direction) = 1.0000   (want ~1)
+  drivers ranked by |w·R_out|: [('PLANTED_SOURCE', 67.1), ('decoy5', 17.7), ('decoy4', -16.04), ('decoy0', 9.08), ('decoy1', -8.06), ('decoy2', -6.21), ('decoy3', -0.02)]
+  PASS — R_out recovers the planted source; the trace FORMULA is sound

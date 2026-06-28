@@ -1,0 +1,29 @@
+=== rung 4 EDIT — manipulate every lever, PRE-REGISTERED; SEL_A=[4, 4, 3, 3, 2, 6, 5, 2] SEL_B=[4, 4, 3, 3, 4, 3, 2, 4] AGREE=[0, 1, 2, 3] DIFFER=[4, 5, 6, 7] ===
+
+E1 MARKER FLIP (patch content-broadcast (0,s)<-(1,s)): PRE-REG output = content[SEL_B[s]] (task B); reverse -> SEL_A
+  s=0 AGREE(no-op): (0,s)<-(1,s) -> 1 (PRE-REG content[SEL_B=4]=1) | (1,s)<-(0,s) -> 1 (PRE-REG content[SEL_A=4]=1) | clean(m0)=1 : True
+  s=1 AGREE(no-op): (0,s)<-(1,s) -> 1 (PRE-REG content[SEL_B=4]=1) | (1,s)<-(0,s) -> 1 (PRE-REG content[SEL_A=4]=1) | clean(m0)=1 : True
+  s=2 AGREE(no-op): (0,s)<-(1,s) -> 7 (PRE-REG content[SEL_B=3]=7) | (1,s)<-(0,s) -> 7 (PRE-REG content[SEL_A=3]=7) | clean(m0)=7 : True
+  s=3 AGREE(no-op): (0,s)<-(1,s) -> 7 (PRE-REG content[SEL_B=3]=7) | (1,s)<-(0,s) -> 7 (PRE-REG content[SEL_A=3]=7) | clean(m0)=7 : True
+  s=4 DIFFER(flip): (0,s)<-(1,s) -> 1 (PRE-REG content[SEL_B=4]=1) | (1,s)<-(0,s) -> 4 (PRE-REG content[SEL_A=2]=4) | clean(m0)=4 : True
+  s=5 DIFFER(flip): (0,s)<-(1,s) -> 7 (PRE-REG content[SEL_B=3]=7) | (1,s)<-(0,s) -> 2 (PRE-REG content[SEL_A=6]=2) | clean(m0)=2 : True
+  s=6 DIFFER(flip): (0,s)<-(1,s) -> 4 (PRE-REG content[SEL_B=2]=4) | (1,s)<-(0,s) -> 6 (PRE-REG content[SEL_A=5]=6) | clean(m0)=6 : True
+  s=7 DIFFER(flip): (0,s)<-(1,s) -> 1 (PRE-REG content[SEL_B=4]=1) | (1,s)<-(0,s) -> 4 (PRE-REG content[SEL_A=2]=4) | clean(m0)=4 : True
+  -> the MARKER BROADCAST is the multi-duty gate: swapping it flips to the other task's answer EXACTLY on DIFFER: True
+
+E2 POINTER-SWAP within a marker (patch content keys s0<-s1, fixed m): PRE-REG output = content[SEL_m[s1]]
+  m=0 s0=0(p4) <- s1=5(p6): PRE-REG content[6]=2, actual 2 : True
+  m=0 s0=4(p2) <- s1=2(p3): PRE-REG content[3]=7, actual 7 : True
+  m=0 s0=6(p5) <- s1=1(p4): PRE-REG content[4]=1, actual 1 : True
+  m=1 s0=0(p4) <- s1=5(p3): PRE-REG content[3]=7, actual 7 : True
+  m=1 s0=4(p4) <- s1=2(p3): PRE-REG content[3]=7, actual 7 : True
+  m=1 s0=7(p4) <- s1=3(p3): PRE-REG content[3]=7, actual 7 : True
+  -> the pointer-swap re-points EXACTLY as the register read predicts, within each task: True
+
+E3 CHANNEL ASYMMETRY (K vs Q causally): PRE-REG content-KEY patch re-points; pos7-QUERY patch is INERT
+  m=0 s0=4<-s1=2: KEY-patch 7 (PRE-REG re-point 7) | QUERY-patch 4 (PRE-REG inert 4) : True
+  m=1 s0=4<-s1=2: KEY-patch 7 (PRE-REG re-point 7) | QUERY-patch 1 (PRE-REG inert 1) : True
+  m=0 s0=5<-s1=6: KEY-patch 6 (PRE-REG re-point 6) | QUERY-patch 2 (PRE-REG inert 2) : True
+  -> the pointer rides the content KEYS (K-composition); the pos7 query carries no pointer (Q-comp~0): True
+
+RUNG-4 EDIT: marker-flip survives contact True; pointer-swap within each task True; K/Q channel asymmetry True. The multi-task circuit is MANIPULABLE with predictions that survive contact at EVERY lever (incl. the new marker-flip lever) — the OPERATING-NOTE-6 closure standard.

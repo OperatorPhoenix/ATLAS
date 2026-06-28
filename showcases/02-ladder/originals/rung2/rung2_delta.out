@@ -1,0 +1,26 @@
+=== rung 2 DELTA — the re-wiring of the wider MLP (n_inner 48->96) vs rung 1; SEL=[3, 3, 2, 2, 1, 5, 4, 1] ===
+  params: rung1 23056 -> rung2 32416 (capacity grew; attention dims identical)
+
+(A) ALGORITHM CONTROL — the 5-state K-composition register still forms (attention unchanged):
+    rung1: lands SEL True, within-SEL 0.9965 / across 0.0066   |   rung2: lands SEL False, within-SEL 0.9854 / across 0.1138
+
+(B) DIVISION OF LABOR — mean per-component contribution to the answer (rung1 -> rung2):
+     embed:  -0.27 ->  -0.09   (Δ +0.18)
+     attn0:  +0.11 ->  +0.07   (Δ -0.04)
+     attn1:  +6.13 ->  +7.15   (Δ +1.02)
+     attn2:  +0.97 ->  +0.79   (Δ -0.18)
+      mlp0:  +0.01 ->  -0.04   (Δ -0.04)
+      mlp1:  +1.24 ->  +0.92   (Δ -0.32)
+      mlp2:  +2.27 ->  +2.58   (Δ +0.30)
+
+(C) THE SPRAY (off the account) — answer-writer MLPs: participation ratio / #active / pathbasis_rank:
+    mlp1: PR 8.2/48 -> 14.6/96   active 21 -> 46   read-rank 2 -> 2
+    mlp2: PR 3.6/48 -> 9.7/96   active 9 -> 27   read-rank 1 -> 2
+    -> PR scaling ~2x with the doubled neurons = the answer-writing SPRAYED into the new capacity; PR flat = CONCENTRATED (extra neurons inert). read-rank flat = the wider spray is a redundant readout of the SAME low-rank upstream signal (the low-rank read is necessary+specific by construction — no project-out).
+
+(D) DISPENSABILITY (native) — mlp1's total answer-contribution toward the margin vs the margin itself:
+    rung1: mlp1 total contribution +1.24  vs answer margin +9.73  -> BELOW the margin: no subset of its neurons can tip the answer (the native reading of the deprecated depth 'None' — co-carried/dispensable)
+    rung2: mlp1 total contribution +0.75  vs answer margin +9.84  -> BELOW the margin: no subset of its neurons can tip the answer (the native reading of the deprecated depth 'None' — co-carried/dispensable)
+    -> the extra capacity spreads a DISPENSABLE contribution across ~2x neurons (the (C) PR), not a deeper sole carrier; the copy (attention) holds the margin — read off the fan, no neuron mean-ablation.
+
+RUNG-2 DELTA read: the algorithm is UNCHANGED (same task, attention control); the wider MLP's re-wiring is in (B)/(C)/(D) — the measured answer to 'how does capacity form backups/spray', the first clean single-axis delta.

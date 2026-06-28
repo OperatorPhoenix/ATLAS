@@ -1,0 +1,7 @@
+=== rung 3 EDIT — pointer-swap (REUSE the rung-1 register-splice), PRE-REGISTERED; SEL1=[3, 3, 2, 2, 1, 5, 4, 1] SEL2=[3, 4, 5, 3, 2, 2, 1, 1] ===
+  register support (block-1 s-variance [0.42 0.28 0.17 0.22 0.22 0.04 0.05]) -> REG [0, 1, 2, 3, 4]
+
+E1 POINTER-SWAP (s0<-s1 at REG): PRE-REGISTER output = content[SEL1[s1]]*8 + content[SEL2[s1]]
+  -> 56/56 re-point to s1's code exactly
+
+RUNG-3 EDIT: pointer-swap re-points BOTH dereferences to s1's contents and the model emits their product code 56/56 (pre-registered). The two-pointer-code is manipulable; the levers survive contact.

@@ -1,0 +1,20 @@
+=== rung 1 FAITHFULNESS LAW — additive (DLA) vs causal (zero-ablate re-forward) ===
+
+(A) COMPONENT grain (120 (selector,component) pairs):
+  corr(additive, causal @ READ POSITION) = +0.569   (the direct-path faithfulness law — the read's own grain)
+  corr(additive, causal WHOLE-COMPONENT)  = +0.006   (the total role — a direct read misses a component's cross-position routing)
+  GAP predictors:  corr(gap, 1-LN_shadow) = +0.725  |  corr(gap, magnitude/‖resid‖) = +0.858  (the σ-rescaling predictor)
+  LN-FAITHFUL (shadow>0.6, n=95): corr +0.727, mean gap 0.27
+  LN-SHADOW   (shadow<=0.6, n=25): corr +0.566, mean gap 1.69
+  TOP additive-OVERSTATERS (big additive, small causal = co-carried/selector, the NOTE-8 trap):
+    s4  mlp2: additive    +5.3  causal    +1.1  (LN-shadow 0.54, mag/‖r‖ 0.67)
+    s7  mlp2: additive    +4.6  causal    +1.1  (LN-shadow 0.59, mag/‖r‖ 0.58)
+    s2  L1h1: additive    +2.6  causal    +0.2  (LN-shadow 0.48, mag/‖r‖ 0.26)
+    s2  L1h0: additive    +3.1  causal    +0.8  (LN-shadow 0.43, mag/‖r‖ 0.29)
+    s1  mlp1: additive    +2.9  causal    +0.7  (LN-shadow 0.60, mag/‖r‖ 0.33)
+
+(B) NEURON grain (mlp1/mlp2): additive vs single-kill, predicted by the participation ratio:
+  mlp1: mean PR 8.9, mean corr(additive, single-kill) +0.69  (CONCENTRATED -> additive faithful)
+  mlp2: mean PR 4.4, mean corr(additive, single-kill) +0.37  (CONCENTRATED -> additive faithful)
+
+RUNG-1 FAITHFULNESS LAW: at the read position corr(add,cau) +0.57 — the direct-path read is faithful, gap tracked by σ-rescaling + LN-shadow; against the WHOLE-component role corr +0.01 (a direct read does not capture cross-position routing). Neuron grain: PR-spread (additive misleading per-neuron).

@@ -1,0 +1,57 @@
+{
+ "rung": 6,
+ "design": "genuine algorithm as a TRUE EXTENSION of rung 4 (init from rung4_model.pt; +1 marker-gated task)",
+ "function": "m0->X[SEL_A[s]], m1->X[SEL_B[s]], m2->2nd-largest(content)",
+ "extends": "rung4_model.pt",
+ "SEL_A": [
+  4,
+  4,
+  3,
+  3,
+  2,
+  6,
+  5,
+  2
+ ],
+ "SEL_B": [
+  4,
+  4,
+  3,
+  3,
+  4,
+  3,
+  2,
+  4
+ ],
+ "n_content": 5,
+ "content_pos": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "marker_pos": 0,
+ "selector_pos": 1,
+ "read_pos": 7,
+ "new_task": "m3: max(content[SEL_A[s]], content[SEL_B[s]]) \u2014 locate-then-reduce",
+ "n_params": 23088,
+ "config": {
+  "vocab_size": 8,
+  "n_positions": 8,
+  "n_embd": 32,
+  "n_layer": 3,
+  "n_head": 4,
+  "n_inner": 48
+ },
+ "acc_taskA": 1.0,
+ "acc_taskB": 1.0,
+ "acc_taskC_2nd": 0.994,
+ "recipe": "init-from-rung4/AdamW2e-3/10000/batch256",
+ "markers": {
+  "0": "deref SEL_A",
+  "1": "deref SEL_B",
+  "2": "2nd-largest",
+  "3": "max of the two derefs"
+ }
+}

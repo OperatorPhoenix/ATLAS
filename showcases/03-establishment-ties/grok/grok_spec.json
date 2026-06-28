@@ -1,0 +1,22 @@
+{
+ "task": "modular_addition",
+ "P": 113,
+ "EQ": 113,
+ "read_pos": 2,
+ "grokked": true,
+ "establishment_tie": "Fourier/trig-identity circuit (Nanda et al.)",
+ "train_frac": 0.3,
+ "weight_decay": 1.5,
+ "saved_step": 22000,
+ "generalized_at_step": 1000,
+ "top6_fourier_power": 0.7626,
+ "config": {
+  "vocab_size": 114,
+  "n_positions": 3,
+  "n_embd": 128,
+  "n_layer": 1,
+  "n_head": 4,
+  "n_inner": 512,
+  "tie_word_embeddings": false
+ }
+}

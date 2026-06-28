@@ -1,0 +1,135 @@
+{
+ "pins": {
+  "VERIFY": "the hand-built circuit computes sort_unique exactly on the enumerated input space",
+  "D1": "the TWO scales write DISJOINT named subspaces (rank/rank_onehot vs sort_out)",
+  "D2a": "SCALE 1 realizes target_pos = SelectorWidth(Select(keys,keys,LT)) exactly (BOS-trick 1/(rank+1))",
+  "D2b": "SCALE 2 realizes sort = Aggregate(Select(target_pos,indices,EQ), vals) exactly",
+  "D3": "recovered RASP program == compiled make_sort_unique, component-for-component"
+ },
+ "config": {
+  "vocab": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "key_values": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "bos": "BOS",
+  "seq_len": 4,
+  "max_seq_len": 5,
+  "softmax_temp": 200.0,
+  "construction_type": "compiled-by-construction (Tracr hand-build), TWO-SCALE",
+  "rasp_program": "make_sort_unique(vals, keys)  [google-deepmind/tracr lib.py]",
+  "d_model": 18,
+  "residual_layout": {
+   "one": [
+    0,
+    1
+   ],
+   "bos": [
+    1,
+    2
+   ],
+   "tokens": [
+    2,
+    6
+   ],
+   "indices": [
+    6,
+    11
+   ],
+   "key_val": [
+    11,
+    12
+   ],
+   "target_pos": [
+    12,
+    13
+   ],
+   "rank_onehot": [
+    13,
+    17
+   ],
+   "sort_out": [
+    17,
+    18
+   ]
+  }
+ },
+ "circuit_verification": {
+  "max_abs_err": 8.303379160420426e-87,
+  "n_positions_checked": 196,
+  "n_sequences": 64,
+  "worst": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   0,
+   8.303379160420426e-87,
+   0.0
+  ],
+  "exact": true
+ },
+ "disassembly": {
+  "D1_two_scales_disjoint": {
+   "scale1_writes": [
+    "rank_onehot:0",
+    "rank_onehot:1",
+    "rank_onehot:2",
+    "rank_onehot:3",
+    "target_pos"
+   ],
+   "scale2_writes": [
+    "sort_out"
+   ],
+   "scale1_is_target_pos_plus_rank_onehot": true,
+   "scale2_is_sort_out": true,
+   "scales_write_disjoint_subspaces": true,
+   "D1_orthogonal_two_scale_signature": true
+  },
+  "D2a_scale1_selector_width_rank": {
+   "rasp_op": "target_pos = SelectorWidth(Select(keys,keys,LT))",
+   "rank_max_err_vs_true_rank": 0.0,
+   "bos_trick_weight_max_err_vs_1_over_rank_plus_1": 0.0,
+   "D2a_realizes_rank_exactly": true
+  },
+  "D2b_scale2_rank_routed_aggregate": {
+   "rasp_op": "sort = Aggregate(Select(target_pos, indices, EQ), vals)",
+   "eq_select_pattern_max_err": 0.0,
+   "routed_value_max_err_vs_sorted": 0.0,
+   "D2b_realizes_rank_routed_aggregate_exactly": true
+  },
+  "D2c_noop": {
+   "mlp2_max_update": 0.0,
+   "D2c_mlp2_is_noop": true
+  },
+  "D3_recovered_program": {
+   "recovered": "smaller = Select(keys, keys, LT); target_pos = SelectorWidth(smaller); sel_new = Select(target_pos, indices, EQ); sort = Aggregate(sel_new, vals)",
+   "compiled_ground_truth": "smaller = Select(keys, keys, LT); target_pos = SelectorWidth(smaller); sel_new = Select(target_pos, indices, EQ); sort = Aggregate(sel_new, vals)",
+   "component_to_operation_map": {
+    "Attn 1 + MLP 1 (SCALE 1)": "target_pos = SelectorWidth(Select(keys,keys,LT))",
+    "Attn 2 (SCALE 2)": "sort = Aggregate(Select(target_pos,indices,EQ), vals)",
+    "MLP 2": "no-op"
+   },
+   "two_scales": {
+    "SCALE_1": "rank = SelectorWidth(LT)  [Attn1+MLP1]",
+    "SCALE_2": "rank-routed aggregate     [Attn2]"
+   },
+   "D3_recovered_equals_compiled": true
+  },
+  "DISASSEMBLY_RECOVERS_RASP_PROGRAM": true
+ },
+ "VERDICT": {
+  "build_computes_sort_unique_exactly": true,
+  "disassembly_recovers_rasp_program": true,
+  "MULTISCALE_TRACR_TIE_HOLDS": true
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "family": "geography_landmarks",
+  "note": "The canonical family the composition-not-lookup finding was discovered on (CAUSAL_ACCOUNT_FACTUAL_RECALL_2026-06-16.md). Use as the reference / regression family.",
+  "facts": [
+    {"prompt": "The Eiffel Tower is located in the city of", "target": " Paris"},
+    {"prompt": "The Colosseum is located in the city of", "target": " Rome"},
+    {"prompt": "The Acropolis is located in the city of", "target": " Athens"},
+    {"prompt": "The Kremlin is located in the city of", "target": " Moscow"},
+    {"prompt": "The Parthenon is located in the city of", "target": " Athens"},
+    {"prompt": "The Brandenburg Gate is located in the city of", "target": " Berlin"},
+    {"prompt": "The Sagrada Familia is located in the city of", "target": " Barcelona"},
+    {"prompt": "The Statue of Liberty is located in the city of", "target": " New York"},
+    {"prompt": "The Sydney Opera House is located in the city of", "target": " Sydney"},
+    {"prompt": "The Berlin Wall is located in the city of", "target": " Berlin"}
+  ]
+}

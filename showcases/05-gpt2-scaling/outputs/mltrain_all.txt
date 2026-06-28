@@ -1,0 +1,20 @@
+
+================  gpt2  - cheap any-layer training via cached prefix  ================
+  (a) suffix loss (cached prefix) 4.659835 == full-model loss 4.659835  |d| 0.0e+00 [EXACT]
+  (b) cached-prefix gradient == full autograd gradient: max|d| 0.0e+00 [EXACT] (suffix backprop touches 6 of 12 blocks)
+  (c) cheap mid-layer training (15 steps, suffix only): loss 4.65984 -> 0.00357; final suffix loss == actual full loss |d| 0.0e+00 [EXACT]  (compute/step: 6 vs 12 blocks)
+
+================  gpt2-medium  - cheap any-layer training via cached prefix  ================
+  (a) suffix loss (cached prefix) 4.234183 == full-model loss 4.234183  |d| 0.0e+00 [EXACT]
+  (b) cached-prefix gradient == full autograd gradient: max|d| 0.0e+00 [EXACT] (suffix backprop touches 12 of 24 blocks)
+  (c) cheap mid-layer training (15 steps, suffix only): loss 4.23418 -> 0.00081; final suffix loss == actual full loss |d| 0.0e+00 [EXACT]  (compute/step: 12 vs 24 blocks)
+
+================  gpt2-xl  - cheap any-layer training via cached prefix  ================
+  (a) suffix loss (cached prefix) 4.155268 == full-model loss 4.155268  |d| 0.0e+00 [EXACT]
+  (b) cached-prefix gradient == full autograd gradient: max|d| 0.0e+00 [EXACT] (suffix backprop touches 24 of 48 blocks)
+  (c) cheap mid-layer training (15 steps, suffix only): loss 4.15527 -> 0.00146; final suffix loss == actual full loss |d| 0.0e+00 [EXACT]  (compute/step: 24 vs 48 blocks)
+
+==== CHEAP ANY-LAYER TRAINING SUMMARY ====
+          gpt2  train mlp6 of 12: suffix-loss-exact 0e+00  grad-exact 0e+00  trained-exact 0e+00  (compute 6/12 blocks/step)
+   gpt2-medium  train mlp12 of 24: suffix-loss-exact 0e+00  grad-exact 0e+00  trained-exact 0e+00  (compute 12/24 blocks/step)
+       gpt2-xl  train mlp24 of 48: suffix-loss-exact 0e+00  grad-exact 0e+00  trained-exact 0e+00  (compute 24/48 blocks/step)

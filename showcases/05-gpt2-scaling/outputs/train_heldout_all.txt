@@ -1,0 +1,30 @@
+
+================  gpt2  - train->held-out loss-forecast exactness  ================
+  TRAIN step (η*=8.8): train loss 4.6598 -> 1.1055  (Δ -3.554; crashes on its own text = memorization)
+  held-out: forecast (ln_f+unembed on cached resid, NO full forward) vs actual (apply ΔW + full forward):
+    held-out[0]: base 4.7083  forecast 4.6394  actual 4.6394  Δheld -0.0689  |fc-actual| 2.8e-14 [EXACT]
+    held-out[1]: base 4.7456  forecast 4.6326  actual 4.6326  Δheld -0.1130  |fc-actual| 4.4e-15 [EXACT]
+  -> worst |forecast-actual| on HELD-OUT = 2.8e-14 [PASS]  | train Δ -3.554 (memorizes its text) vs held-out Δ -0.0910 -> held-out ~flat / mildly helped; forecast EXACT either way
+
+================  gpt2-medium  - train->held-out loss-forecast exactness  ================
+  TRAIN step (η*=19.2): train loss 4.2342 -> 0.6171  (Δ -3.617; crashes on its own text = memorization)
+  held-out: forecast (ln_f+unembed on cached resid, NO full forward) vs actual (apply ΔW + full forward):
+    held-out[0]: base 4.0711  forecast 9.3392  actual 9.3392  Δheld +5.2681  |fc-actual| 5.3e-15 [EXACT]
+    held-out[1]: base 4.4884  forecast 9.5182  actual 9.5182  Δheld +5.0298  |fc-actual| 5.7e-14 [EXACT]
+  -> worst |forecast-actual| on HELD-OUT = 5.7e-14 [PASS]  | train Δ -3.617 (memorizes its text) vs held-out Δ +5.1489 -> held-out WRECKED (severe overfit: held-out rises MORE than train falls); forecast EXACT either way
+
+================  gpt2-xl  - train->held-out loss-forecast exactness  ================
+  TRAIN step (η*=19.2): train loss 4.1553 -> 0.3217  (Δ -3.834; crashes on its own text = memorization)
+  held-out: forecast (ln_f+unembed on cached resid, NO full forward) vs actual (apply ΔW + full forward):
+    held-out[0]: base 3.7110  forecast 4.2771  actual 4.2771  Δheld +0.5661  |fc-actual| 3.6e-15 [EXACT]
+    held-out[1]: base 4.4675  forecast 7.7022  actual 7.7022  Δheld +3.2346  |fc-actual| 0.0e+00 [EXACT]
+  -> worst |forecast-actual| on HELD-OUT = 3.6e-15 [PASS]  | train Δ -3.834 (memorizes its text) vs held-out Δ +1.9003 -> held-out worsened (overfit); forecast EXACT either way
+
+==== TRAIN->HELD-OUT FORECAST SUMMARY ====
+          gpt2  held-out |fc-actual| 3e-14 [PASS]  | train Δ -3.554 vs held-out Δ -0.0910  (held-out ~flat / mildly helped)
+   gpt2-medium  held-out |fc-actual| 6e-14 [PASS]  | train Δ -3.617 vs held-out Δ +5.1489  (held-out WRECKED (severe overfit: held-out rises MORE than train falls))
+       gpt2-xl  held-out |fc-actual| 4e-15 [PASS]  | train Δ -3.834 vs held-out Δ +1.9003  (held-out worsened (overfit))
+
+  CALIBRATION (the claim): PASS -- forecast==actual on held-out, machine-zero at every scale, across a held-out Δ range -0.09..+5.27 (the forecast is exact even when the step blows held-out loss up).
+  PRE-REGISTERED EXPECT ('held-out |Δ| << train |Δ|, small'): FALSIFIED on medium/xl -- the train-optimal last-MLP step SEVERELY overfits (held-out roughly doubles; on medium held-out Δ +5.15 EXCEEDS train Δ -3.62).
+  -> the overfit is not 'small' but SEVERE; the train-crash demos were memorization, confirmed harder.

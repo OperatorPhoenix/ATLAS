@@ -1,0 +1,20 @@
+
+================  gpt2  — low-rank Newton-direction last-layer step  ================
+  base loss 4.65984
+  GRADIENT direction (optimal step): loss 1.09106  (forecast==actual |Δ| 1.5e-14)
+  NEWTON  direction (rank≤18, optimal step): loss 0.16325  (forecast==actual |Δ| 5.8e-15)  -> NEWTON reduces loss MORE per step (Δ +0.9278)
+
+================  gpt2-medium  — low-rank Newton-direction last-layer step  ================
+  base loss 4.23418
+  GRADIENT direction (optimal step): loss 0.62537  (forecast==actual |Δ| 1.2e-15)
+  NEWTON  direction (rank≤18, optimal step): loss 0.25415  (forecast==actual |Δ| 4.6e-15)  -> NEWTON reduces loss MORE per step (Δ +0.3712)
+
+================  gpt2-xl  — low-rank Newton-direction last-layer step  ================
+  base loss 4.15527
+  GRADIENT direction (optimal step): loss 0.32470  (forecast==actual |Δ| 4.9e-15)
+  NEWTON  direction (rank≤18, optimal step): loss 0.28309  (forecast==actual |Δ| 4.0e-15)  -> NEWTON reduces loss MORE per step (Δ +0.0416)
+
+==== NEWTON vs GRADIENT (one step, optimal scale, both exact) ====
+          gpt2  base 4.660 -> gradient 1.091 | newton 0.163  (newton better by +0.928; forecasts exact 1e-14)
+   gpt2-medium  base 4.234 -> gradient 0.625 | newton 0.254  (newton better by +0.371; forecasts exact 5e-15)
+       gpt2-xl  base 4.155 -> gradient 0.325 | newton 0.283  (newton better by +0.042; forecasts exact 5e-15)

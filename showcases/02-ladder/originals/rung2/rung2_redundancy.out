@@ -1,0 +1,30 @@
+=== rung 2 REDUNDANCY FORMATION (native, no ablation) — SEL=[3, 3, 2, 2, 1, 5, 4, 1]; base answer margin +9.84 ===
+
+(1) CARRIER SET — each unit's exact signed contribution to the answer margin (writers + / suppressors −):
+      mlp2: +2.723  (writer)
+      h1.1: +2.392  (writer)
+      h1.3: +2.187  (writer)
+      h1.2: +1.357  (writer)
+      mlp1: +0.760  (writer)
+      h2.0: +0.265  (writer)
+      h2.2: +0.208  (writer)
+      h2.3: +0.143  (writer)
+      h2.1: +0.116  (writer)
+      h1.0: -0.019  (inert)
+  -> writers ['h1.1', 'h1.2', 'h1.3', 'h2.0', 'h2.1', 'h2.2', 'h2.3', 'mlp1', 'mlp2']; the copy is carried across attn heads AND mlp1/mlp2 (not a single mover).
+
+(2) REDUNDANCY (native) — the answer margin vs each writer's additive contribution toward it:
+        mlp2: contribution +2.723  (margin +9.84 > contribution => single-loss survivable)
+        h1.1: contribution +2.392  (margin +9.84 > contribution => single-loss survivable)
+        h1.3: contribution +2.187  (margin +9.84 > contribution => single-loss survivable)
+        h1.2: contribution +1.357  (margin +9.84 > contribution => single-loss survivable)
+        mlp1: contribution +0.760  (margin +9.84 > contribution => single-loss survivable)
+        h2.0: contribution +0.265  (margin +9.84 > contribution => single-loss survivable)
+        h2.2: contribution +0.208  (margin +9.84 > contribution => single-loss survivable)
+        h2.3: contribution +0.143  (margin +9.84 > contribution => single-loss survivable)
+        h2.1: contribution +0.116  (margin +9.84 > contribution => single-loss survivable)
+    -> every single writer-loss is survivable (margin > each contribution) -> a co-carried, substitutable set, read from the fan, no group-kill.
+
+(3) OVER-DETERMINATION — writers' total contribution +10.15 vs answer margin +9.84: the redundant set overproduces the margin by +0.31 (suppressors + the LN-shadow absorb the slack).
+
+RUNG-2 REDUNDANCY (native): the copy is a co-carried answer-writer set across the L1/L2 attention heads and mlp1/mlp2, read from the exact signed fan; redundancy is the answer margin vs each carrier's contribution, no ablation. The widened MLP joins the redundant set, it does not become a sole carrier.

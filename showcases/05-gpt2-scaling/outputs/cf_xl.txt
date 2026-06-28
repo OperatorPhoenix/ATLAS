@@ -1,0 +1,10 @@
+=== --cf-collateral: EXACT edit-collateral forecast vs the correlational shadow (gpt2-xl, N=30, 150 pairs) ===
+  GATE (ln_f reconstruction): max|pred_before - empirical_before| = 3.2e-06
+  SHADOW  corr(s,          empirical) = +0.5846   (the scalar push alone)
+  FAN     corr(exact-pred, empirical) = +1.0000   | mean|pred-emp| = 0.0000
+  EXAMPLE FAN — 'The mother tongue of Danielle Darrieux is' -> English (c_p = blade firing on each neighbor):
+    c_p +0.802 | pred  +0.98 = emp  +0.98 | The mother tongue of Léon Blum is
+    c_p +0.659 | pred  +0.97 = emp  +0.97 | The native language of Montesquieu is
+    c_p +0.280 | pred  +0.44 = emp  +0.44 | François Bayrou, a native
+    c_p +0.865 | pred  +1.00 = emp  +1.00 | The native language of Raymond Barre is
+    c_p +0.520 | pred  +0.61 = emp  +0.61 | Michel Rocard is a native speaker of

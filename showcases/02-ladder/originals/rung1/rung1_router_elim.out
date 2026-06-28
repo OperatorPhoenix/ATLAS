@@ -1,0 +1,25 @@
+=== rung 1 — TRACE the SEL=4 routing (do not narrate); SEL=[3, 3, 2, 2, 1, 5, 4, 1], content=[4, 7, 1, 6, 2] ===
+
+(A) L1 head h1.0 RAW pos6 attention SCORE to each key position, per selector (argmax * = where it lands):
+        pos0  pos1  pos2  pos3  pos4  pos5
+  s=0 SEL3:   -7.1  +22.8  +19.2  +38.1*  +5.1  +21.7    -> lands pos3
+  s=1 SEL3:  -12.3  +26.0  +21.7  +36.4*  +5.1  +24.4    -> lands pos3
+  s=2 SEL2:   +8.7  +29.8  +39.8* +22.5   +5.1  +18.6    -> lands pos2
+  s=3 SEL2:  +16.2  +29.4  +39.6* +27.7   +5.2  +21.6    -> lands pos2
+  s=4 SEL1:  +13.0  +28.2* +13.3  +12.2   +5.1  +17.6    -> lands pos1
+  s=5 SEL5:  -50.5  -35.1  -33.6   -8.6   +4.5  +14.5*   -> lands pos5
+  s=6 SEL4:  -49.9  -47.6  -44.7  -34.7   +4.6* -18.8    -> lands pos4
+  s=7 SEL1:   -2.0  +29.9* +12.3  +10.2   +5.0  +15.8    -> lands pos1
+  s-variance of each position's SCORE column: {pos0:24.69, pos1:30.15, pos2:29.32, pos3:23.02, pos4:0.24, pos5:12.91}
+  -> pos4 s-variance 0.24 (the SEL=4 target column); compare the other content positions [30.15, 29.32, 23.02, 12.91] — if pos4 is the LOWEST, it carries NO broadcast and wins for s=6 by ELIMINATION
+
+(B) s=6 (target pos4): per-position K-composition shift of the L0 router (h0.3) write into h1.0 (kcomp<0 = SUPPRESSED):
+  kcomp(pos6->j) from the h0.3 broadcast: {pos0:+0.000, pos1:-0.000, pos2:-0.000, pos3:-0.000, pos4:+0.601, pos5:-0.601}
+  -> the broadcast SUPPRESSES non-targets [1, 2, 3, 5] and pos4 (no broadcast) is left as the survivor (kcomp[4] +0.601 from renormalization, not a positive write)
+
+(C) ISOLATION (2<-6): splice variants, L1 h1.0 pos6 attention to pos0 vs pos4 + the landing peak:
+  splice {1,2,3,5}  (neither)      : attn->pos0 0.97, attn->pos4 0.03  -> peak pos0
+  splice {0,1,2,3,5} (REG, +pos0)  : attn->pos0 0.00, attn->pos4 1.00  -> peak pos4
+  splice {1,2,3,4,5} (NAIVE, +pos4): attn->pos0 0.98, attn->pos4 0.02  -> peak pos0
+  splice {0,1,2,3,4,5} (both)      : attn->pos0 0.00, attn->pos4 1.00  -> peak pos4
+  -> bisection: compare {1,2,3,5} (neither) against +pos0 (REG) and +pos4 (NAIVE) to read which single change flips the landing 4<->0. The TRACE settles pos0-unpatched vs pos4-patched, not the prose.

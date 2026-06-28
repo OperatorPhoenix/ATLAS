@@ -1,0 +1,49 @@
+{
+ "rung": 1,
+ "design": "pointer-dereference (structurally-forced 2-hop; capacity-sound)",
+ "function": "ans(X)=X[SEL[X[0]]]",
+ "T2": [
+  7,
+  2,
+  1,
+  6,
+  0,
+  4,
+  3,
+  5
+ ],
+ "SEL": [
+  3,
+  3,
+  2,
+  2,
+  1,
+  5,
+  4,
+  1
+ ],
+ "n_content": 5,
+ "content_space": 32768,
+ "n_params": 23056,
+ "intermediate": "p(s)=SEL[s] (the pointer / content position the read dereferences)",
+ "config": {
+  "vocab_size": 8,
+  "n_positions": 7,
+  "n_embd": 32,
+  "n_layer": 3,
+  "n_head": 4,
+  "n_inner": 48
+ },
+ "fresh_content_acc": 1.0,
+ "per_selector_acc": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "recipe": "seed1/AdamW2e-3/5000/batch256"
+}

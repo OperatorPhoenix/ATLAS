@@ -1,0 +1,21 @@
+=== rung 6 NATIVE carriers (no ablation) ===
+(1) CARRIER SET — per L1 head, attn(max-pointer) - attn(min-pointer):
+    h1.0: gap +0.68  <- carries the reduce
+    h1.1: gap -0.01  (inert / not a carrier)
+    h1.2: gap +0.55  <- carries the reduce
+    h1.3: gap +0.62  <- carries the reduce
+  -> carrier set ['h1.0', 'h1.2', 'h1.3']; h1.1 inert => specific set, not a floating pool.
+
+(2) REDUNDANCY (native) — answer margin vs each carrier's additive contribution toward it:
+    mean answer margin 15.62; per-carrier mean contribution toward it:
+      h1.0: +2.90  (margin 15.62 > contribution => single-loss survivable)
+      h1.2: +0.96  (margin 15.62 > contribution => single-loss survivable)
+      h1.3: +2.54  (margin 15.62 > contribution => single-loss survivable)
+    carriers' total contribution +6.40 (the redundant set jointly carries the margin; each alone is dispensable, the set is not).
+
+(3) mlp2 DISPENSABILITY (native, exact — subtract the last-layer write):
+    argmax unchanged when mlp2's write is removed: 200/200  -> mlp2 is an additive overstater (LN-shadow), NOT a carrier.
+
+  MULTI-DUTY ORGAN: the reduce carrier set ['h1.0', 'h1.2', 'h1.3'] is the SAME organ that performs the m0/m1 single-pointer copy (read.py / organ_check.py) — the marker-gate's 4th mode reuses the copy organ's value-weighted attention for the reduce (locate-IS-reduce on the shared organ; the rung-6 compose primitive).
+
+  account, native-exact: the reduce is carried by the value-weighting set ['h1.0', 'h1.2', 'h1.3'], redundantly (margin > any single contribution); mlp2 is an additive ghost. No ablation.

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use ATLAS, please cite it as below."
+title: "ATLAS: exact, from-weights interpretability"
+abstract: >-
+  ATLAS reads a trained neural network exactly from its weights: it re-derives the
+  forward pass and decomposes a behavior into the signed contributions of its components,
+  with the residual zero by construction. It computes where standard interpretability tools
+  (ablation, activation patching, SAEs) perturb. Demonstrated from a 2x2 MLP to a 72B
+  safety-tuned transformer. Code is AGPL-3.0; documentation is CC-BY-SA-4.0.
+authors:
+  - name: "OperatorPhoenix"
+license: AGPL-3.0-only
+keywords:
+  - mechanistic interpretability
+  - direct logit attribution
+  - exact decomposition
+  - model editing
+  - transformer circuits
+version: "0.1.0"
+date-released: "2026-06-23"
+# repository-code: add the public remote URL here once it exists.

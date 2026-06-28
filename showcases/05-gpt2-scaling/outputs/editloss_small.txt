@@ -1,0 +1,8 @@
+
+================  gpt2  — forecast an edit's EXACT collateral loss before applying  ================
+  edit: Kremlin->Moscow rank 5 -> (applies a rank-one mlp11 blade edit, s=2.50)
+  held-out text                    | base loss | FORECAST post-edit | ACTUAL post-edit | Δloss(cost) | |fc-actual|
+  general text                     |   4.16354 |            4.16400 |          4.16400 |    +0.00046 | 8.0e-15 [EXACT]
+  related fact (Eiffel->Paris)     |   2.33100 |            2.33071 |          2.33071 |    -0.00029 | 2.7e-15 [EXACT]
+  unrelated fact (capital)         |   3.02380 |            3.02349 |          3.02349 |    -0.00030 | 1.2e-14 [EXACT]
+  -> the edit's exact collateral loss cost on each held-out text is KNOWN before applying (budget-able, gate-able).

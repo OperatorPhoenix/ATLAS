@@ -1,0 +1,30 @@
+
+================  gpt2  — budgeted, loss-minimal edit (select by exact forecast collateral)  ================
+  both edits FIX the fact (Kremlin->Moscow, base rank 5). Forecast collateral, two metrics:
+                          | corpus Δloss (BROAD, gameable) | spared-fact |Δnll| (LOCALITY — the safety metric)
+  BLADE (orthogonalized)  |                    +0.00061 |                                  0.00000
+  NAIVE (raw key)         |                    -0.05407 |                                  0.54673
+  -> CORE (the forecast==actual is machine-zero, validated by edit_loss_forecast.py): the instrument forecasts each candidate edit's EXACT
+     collateral BEFORE applying, on ANY held-out set. LESSON: whole-corpus loss is GAMEABLE (the non-local
+     naive edit even lowers it); the LOCALITY metric (spared-fact |Δnll|) is what makes the blade safe, and
+     the blade is loss-minimal THERE. Knowing the loss is only as safe as the held-out set you forecast.
+
+================  gpt2-medium  — budgeted, loss-minimal edit (select by exact forecast collateral)  ================
+  both edits FIX the fact (Kremlin->Moscow, base rank 2). Forecast collateral, two metrics:
+                          | corpus Δloss (BROAD, gameable) | spared-fact |Δnll| (LOCALITY — the safety metric)
+  BLADE (orthogonalized)  |                    -0.00585 |                                  0.00000
+  NAIVE (raw key)         |                    -0.01873 |                                  0.47789
+  -> CORE (the forecast==actual is machine-zero, validated by edit_loss_forecast.py): the instrument forecasts each candidate edit's EXACT
+     collateral BEFORE applying, on ANY held-out set. LESSON: whole-corpus loss is GAMEABLE (the non-local
+     naive edit even lowers it); the LOCALITY metric (spared-fact |Δnll|) is what makes the blade safe, and
+     the blade is loss-minimal THERE. Knowing the loss is only as safe as the held-out set you forecast.
+
+================  gpt2-xl  — budgeted, loss-minimal edit (select by exact forecast collateral)  ================
+  both edits FIX the fact (Kremlin->Moscow, base rank 2). Forecast collateral, two metrics:
+                          | corpus Δloss (BROAD, gameable) | spared-fact |Δnll| (LOCALITY — the safety metric)
+  BLADE (orthogonalized)  |                    +0.00052 |                                  0.00000
+  NAIVE (raw key)         |                    +0.00091 |                                  0.07098
+  -> CORE (the forecast==actual is machine-zero, validated by edit_loss_forecast.py): the instrument forecasts each candidate edit's EXACT
+     collateral BEFORE applying, on ANY held-out set. LESSON: whole-corpus loss is GAMEABLE (the non-local
+     naive edit even lowers it); the LOCALITY metric (spared-fact |Δnll|) is what makes the blade safe, and
+     the blade is loss-minimal THERE. Knowing the loss is only as safe as the held-out set you forecast.

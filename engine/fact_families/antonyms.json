@@ -1,0 +1,16 @@
+{
+  "family": "antonyms",
+  "note": "NON-FACTUAL: lexical-semantic (an opposite is not world knowledge, it's a relation over word meanings). Tests whether the discover-circuit + completeness + shadow framework produces sensible verdicts off the factual-recall domain, and whether a non-factual relation has its own reusable circuit. Single-token words/antonyms -> all length-matched.",
+  "facts": [
+    {"prompt": "The opposite of hot is", "target": " cold"},
+    {"prompt": "The opposite of big is", "target": " small"},
+    {"prompt": "The opposite of up is", "target": " down"},
+    {"prompt": "The opposite of fast is", "target": " slow"},
+    {"prompt": "The opposite of good is", "target": " bad"},
+    {"prompt": "The opposite of happy is", "target": " sad"},
+    {"prompt": "The opposite of light is", "target": " dark"},
+    {"prompt": "The opposite of rich is", "target": " poor"},
+    {"prompt": "The opposite of high is", "target": " low"},
+    {"prompt": "The opposite of left is", "target": " right"}
+  ]
+}

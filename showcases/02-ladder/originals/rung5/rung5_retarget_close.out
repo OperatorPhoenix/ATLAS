@@ -1,0 +1,20 @@
+Rung 5 (compute) — the rung-5 RETARGET pillar, done to the bar. Grain (named honestly): an IN-PLACE FAN RESHAPE
+of the answer-writer — a constrained re-optimization of mlp2 (3152 params), PREDICTED from the white-box account, not a
+closed-form rank-one edit (an algorithm retargets by reshaping its fan; a lookup retargets by remapping a stored
+binding — different grains, both legitimate).
+
+PRE-REGISTRATION (from the account, BEFORE the edit):
+  - mlp2 is the m2 answer-writer (the fan locate: +6.09 dominant) AND non-decisive for dereference (mean-ablate -> 1.0)
+    => it has SLACK: reshaping it can write the 2nd-smallest for m2 without disturbing m0/m1 (whose argmax the copy
+    organ decides). The coupling is real (m2-only reshape drops deref to 0.83), so the reshape is JOINT (co-task held).
+  - PREDICTED OUTCOME: reshape mlp2 on {m0/m1 dereference, m2 2nd-SMALLEST} -> m2 == 2nd-smallest ~1.0, dereference ~1.0.
+  - The full new I/O table:  out(m,s,X) = X[SEL_A[s]] (m=0) | X[SEL_B[s]] (m=1) | 2nd-smallest(X) (m=2).
+
+=== VERIFY (pred == actual) ===
+  m2 -> 2nd-SMALLEST, EXHAUSTIVE over all 56 content sets: 56/56  (EXACT)
+  dereference (m0/m1) large-sample exact vs I/O table:               1.0000
+  FULL I/O regenerated from the account (all markers):               0.9997
+
+  PRE-REG MET: m2==2nd-smallest ~1.0 AND dereference ~1.0 -> YES
+  GRAIN: in-place fan reshape of the answer-writer (mlp2, 3152 params) — a predicted, account-located,
+  verified constrained re-optimization.

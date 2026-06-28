@@ -1,0 +1,11 @@
+=== rung 2 OFF-TASK (domain of validity) — is the account the GENERAL function? ===
+
+(A) FULL DOMAIN: output==answer-key on random X — trigger(pos6=0) 1.000 ; fully-random(pos6 random) 1.000
+    -> the trigger is NOT load-bearing (Δ +0.000)
+
+(B) DEGENERATE [t]*7: output == the degenerate answer? (t where the answer key is defined)
+    ['0->0(want 0)', '1->1(want 1)', '2->2(want 2)', '3->3(want 3)', '4->4(want 4)', '5->5(want 5)', '6->6(want 6)', '7->7(want 7)']  -> 8/8 correct
+
+(C) MECHANISM off-manifold: L1 dereference modal peak == SEL[X[0]] on 300/300 random inputs
+
+RUNG-2 OFF-TASK: the account is GENERAL (holds off-manifold) — domain 1.00 (trigger) / 1.00 (random read-slot) / degenerate 8/8 / mechanism 300/300.

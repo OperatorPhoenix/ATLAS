@@ -1,0 +1,35 @@
+=== rung 4 READ — SHARING off the exact account; SEL_A=[4, 4, 3, 3, 2, 6, 5, 2] SEL_B=[4, 4, 3, 3, 4, 3, 2, 4]; AGREE=[0, 1, 2, 3] DIFFER=[4, 5, 6, 7] ===
+
+(A) WHERE pos0(marker)/pos1(selector) are read — per L0 head: mean attn->pos0 & ->pos1 (by query), write m/s-variance
+  h0.0: attn->pos0 [1.   0.55 0.   0.01 0.19 0.   0.01 0.05] | attn->pos1 [0.   0.45 0.94 0.75 0.01 0.82 0.5  0.  ] | write var by pos [0.32 0.61 0.62 0.44 0.08 0.47 0.26 0.03] (content-broadcast 1.86; marker-var 0.018)
+  h0.1: attn->pos0 [1.   0.57 0.43 0.36 0.   0.45 0.5  0.01] | attn->pos1 [0.   0.43 0.57 0.63 0.   0.55 0.48 0.01] | write var by pos [1.44 0.96 1.27 1.   0.   1.24 1.17 0.02] (content-broadcast 4.69; marker-var 0.487)
+  h0.2: attn->pos0 [1.   0.42 0.11 0.16 0.21 0.1  0.08 0.19] | attn->pos1 [0.   0.58 0.83 0.59 0.2  0.72 0.5  0.03] | write var by pos [0.27 0.32 0.38 0.29 0.12 0.33 0.25 0.12] (content-broadcast 1.37; marker-var 0.053)
+  h0.3: attn->pos0 [1.   0.5  0.   0.   0.16 0.   0.   0.17] | attn->pos1 [0.   0.5  1.   0.96 0.   0.98 0.84 0.  ] | write var by pos [0.65 1.11 1.34 1.26 0.07 1.31 1.06 0.08] (content-broadcast 5.04; marker-var 0.014)
+  -> the ROUTER is DISTRIBUTED: SELECTOR-router (max s-broadcast) = h0.3; MARKER-GATE (max marker-var, the multi-duty component) = h0.1 (marker-var 0.487 >> others [0.014, 0.018, 0.053])
+
+(B) SHARED COPY ORGAN — per L1 head: does pos7 attention land on p(m,s) for ALL 16 (m,s)? (same head both tasks)
+  h1.0: lands on p(m,s) 16/16  (task A/m0 8/8, task B/m1 8/8) <- SHARED COPY ORGAN
+  h1.1: lands on p(m,s) 0/16  (task A/m0 0/8, task B/m1 0/8)
+  h1.2: lands on p(m,s) 15/16  (task A/m0 7/8, task B/m1 8/8)
+  h1.3: lands on p(m,s) 16/16  (task A/m0 8/8, task B/m1 8/8) <- SHARED COPY ORGAN
+  -> the SHARED dereference organ (one head, BOTH tasks) = h1.3
+
+(C) MULTI-DUTY — the copy organ's pos7 peak per (m,s): marker-DEPENDENT on DIFFER, marker-INVARIANT on AGREE
+   s |    set | peak(m0) peak(m1) | SEL_A SEL_B | marker-dep? (want: DIFFER=yes, AGREE=no)
+   0 |  AGREE |       4        4 |     4     4 | dep=False want=False : True
+   1 |  AGREE |       4        4 |     4     4 | dep=False want=False : True
+   2 |  AGREE |       3        3 |     3     3 | dep=False want=False : True
+   3 |  AGREE |       3        3 |     3     3 | dep=False want=False : True
+   4 | DIFFER |       2        4 |     2     4 | dep=True want=True : True
+   5 | DIFFER |       6        3 |     6     3 | dep=True want=True : True
+   6 | DIFFER |       5        2 |     5     2 | dep=True want=True : True
+   7 | DIFFER |       2        4 |     2     4 | dep=True want=True : True
+  -> the router does GENUINE MULTI-DUTY (same selector -> different pointer by marker, EXACTLY on DIFFER): True
+
+(D) ROUTING CHANNEL — does the L0 router route the L1 dereference via the content KEYS (K-comp) or pos7 QUERY (Q-comp)?
+  h0.0 -> L1 block: K-comp -0.007 vs Q-comp +0.008  -> routes via Q-comp (pos7 QUERY)
+  h0.1 -> L1 block: K-comp +0.189 vs Q-comp +0.011  -> routes via K-comp (content KEYS)
+  h0.2 -> L1 block: K-comp +0.012 vs Q-comp +0.004  -> routes via K-comp (content KEYS)
+  h0.3 -> L1 block: K-comp +0.058 vs Q-comp +0.001  -> routes via K-comp (content KEYS)
+
+RUNG-4 READ: the COPY organ (h1.3, shared+distributed) is SHARED across both tasks (lands on p(m,s) for all 16); the MARKER-GATE (h0.1) does GENUINE MULTI-DUTY (reads the marker -> task-conditional routing on the DIFFER set), distinct from the SELECTOR-router (h0.3). Read the numbers; the printed label is a pointer, not a verdict.

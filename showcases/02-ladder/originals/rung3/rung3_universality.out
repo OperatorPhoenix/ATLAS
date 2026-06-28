@@ -1,0 +1,9 @@
+=== rung 3 UNIVERSALITY — the low-rank code over many, read natively across seeds (CPU) ===
+
+  seed1: acc 1.000, readout_rank 15 over 64 outputs; structure 60% additive / 40% interaction
+  seed11: acc 1.000, readout_rank 17 over 64 outputs; structure 50% additive / 50% interaction
+  seed22: acc 1.000, readout_rank 12 over 64 outputs; structure 80% additive / 20% interaction
+
+================================================================================
+  UNIVERSAL (all seeds: low-rank code, readout_rank << n_outputs): True
+  -> a LEARNED LOW-RANK CODE over many is the TASK's solution (readout_rank ~14 << 64). The additive/interaction SPLIT is instance-variable (['59/40', '50/49', '79/20']) — the realization, not the law (the tiny_lab2 feature-universal / detail-variable pattern).

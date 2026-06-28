@@ -1,0 +1,11 @@
+=== rung 5 OFF-TASK (domain of validity) — is the account the GENERAL function? ===
+
+(A) FULL DOMAIN: output==answer-key on random X — trigger(pos6=0) 1.000 ; fully-random(pos6 random) 0.363
+    -> the trigger is LOAD-BEARING (Δ +0.637)
+
+(B) DEGENERATE [t]*8: output == the degenerate answer? (t where the answer key is defined)
+    ['0->0(want 0)', '1->1(want 1)', '2->2(want 2)', '3->3(want 3)', '4->4(want 4)', '5->5(want 5)', '6->6(want 6)', '7->7(want 7)']  -> 8/8 correct
+
+(C) MECHANISM off-manifold: the single-SEL dereference-peak check is N/A for this rung (its mechanism — multi-pointer / marker-gated / compute — is read off-manifold in its own mechanism phase).
+
+RUNG-5 OFF-TASK: the account is GENERAL (holds off-manifold) — domain 1.00 (trigger) / 0.36 (random read-slot) / degenerate 8/8 / mechanism: per-rung (see this rung's mechanism phase).

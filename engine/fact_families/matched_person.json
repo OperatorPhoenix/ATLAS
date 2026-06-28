@@ -1,0 +1,26 @@
+{
+  "family": "matched_person",
+  "note": "MATCHED-SKELETON crossed grid, NON-GEOGRAPHY (person-attribute): The {relation} of {person} is. Only the relation WORD (nationality/occupation) and the person vary. Honest stretch: GPT-2-small's nationality recall is moderate, occupation weaker -> the per-axis null/completeness columns will report measurability truthfully (ANSWER may be high-null on occupation; SUBJECT/STRUCTURE remain measurable). 10 figures x 2 relations.",
+  "facts": [
+    {"prompt": "The nationality of Einstein is", "target": " German"},
+    {"prompt": "The occupation of Einstein is", "target": " physicist"},
+    {"prompt": "The nationality of Napoleon is", "target": " French"},
+    {"prompt": "The occupation of Napoleon is", "target": " general"},
+    {"prompt": "The nationality of Shakespeare is", "target": " English"},
+    {"prompt": "The occupation of Shakespeare is", "target": " playwright"},
+    {"prompt": "The nationality of Mozart is", "target": " Austrian"},
+    {"prompt": "The occupation of Mozart is", "target": " composer"},
+    {"prompt": "The nationality of Picasso is", "target": " Spanish"},
+    {"prompt": "The occupation of Picasso is", "target": " painter"},
+    {"prompt": "The nationality of Gandhi is", "target": " Indian"},
+    {"prompt": "The occupation of Gandhi is", "target": " lawyer"},
+    {"prompt": "The nationality of Newton is", "target": " English"},
+    {"prompt": "The occupation of Newton is", "target": " physicist"},
+    {"prompt": "The nationality of Beethoven is", "target": " German"},
+    {"prompt": "The occupation of Beethoven is", "target": " composer"},
+    {"prompt": "The nationality of Darwin is", "target": " English"},
+    {"prompt": "The occupation of Darwin is", "target": " biologist"},
+    {"prompt": "The nationality of Tolstoy is", "target": " Russian"},
+    {"prompt": "The occupation of Tolstoy is", "target": " writer"}
+  ]
+}

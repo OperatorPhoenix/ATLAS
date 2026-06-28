@@ -1,0 +1,179 @@
+{
+ "pins": {
+  "VERIFY": "the hand-built circuit computes frac_prevs exactly on the enumerated input space",
+  "D1": "recovered residual partition matches Tracr named-subspace basis, ~0 cross-talk",
+  "D2": "MLP1 realizes is_x lookup exactly; Attn2 realizes causal LEQ select + aggregate-mean; Attn1/MLP2 no-ops",
+  "D3": "recovered RASP program == compiled program, component-for-component"
+ },
+ "config": {
+  "vocab": [
+   "w",
+   "x",
+   "y",
+   "z"
+  ],
+  "bos": "BOS",
+  "max_seq_len": 6,
+  "softmax_temp": 100.0,
+  "construction_type": "compiled-by-construction (Tracr hand-build)",
+  "d_model": 14,
+  "residual_layout": {
+   "one": [
+    0,
+    1
+   ],
+   "bos": [
+    1,
+    2
+   ],
+   "tokens": [
+    2,
+    6
+   ],
+   "indices": [
+    6,
+    12
+   ],
+   "is_x": [
+    12,
+    13
+   ],
+   "frac_prevs": [
+    13,
+    14
+   ]
+  }
+ },
+ "circuit_verification": {
+  "max_abs_err": 1.1102230246251565e-16,
+  "n_positions_checked": 6372,
+  "n_sequences": 1364,
+  "worst": [
+   [
+    "BOS",
+    "w",
+    "w",
+    "x",
+    "x",
+    "x"
+   ],
+   5,
+   0.6000000000000001,
+   0.6
+  ],
+  "exact": true
+ },
+ "disassembly": {
+  "D1_partition": {
+   "mlp1_writes": [
+    "is_x"
+   ],
+   "mlp1_reads": [
+    "tokens:1"
+   ],
+   "attn2_writes": [
+    "frac_prevs"
+   ],
+   "attn2_value_reads": [
+    "is_x"
+   ],
+   "attn1_writes": [],
+   "mlp2_writes": [],
+   "mlp1_write_is_exactly_is_x": true,
+   "attn2_write_is_exactly_frac_prevs": true,
+   "noops_write_nothing": true,
+   "load_bearing_writes_disjoint": true,
+   "D1_orthogonal_subspace_signature": true
+  },
+  "D2a_mlp1_is_x_lookup": {
+   "truth_table": {
+    "w": 0.0,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "recovered": {
+    "w": 0.0,
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "off_target_write_mass": 0.0,
+   "D2a_realizes_is_x_exactly": true
+  },
+  "D2b_attn2_select_aggregate": {
+   "probe_seq": [
+    "BOS",
+    "x",
+    "y",
+    "x",
+    "x",
+    "z"
+   ],
+   "qk_pattern_is_causal_LEQ_uniform_bos_excluded": true,
+   "pattern_rows": [
+    {
+     "q": 1,
+     "win_mass": 1.0,
+     "bos_key_mass": 0.0,
+     "uniform_dev": 0.0
+    },
+    {
+     "q": 2,
+     "win_mass": 1.0,
+     "bos_key_mass": 0.0,
+     "uniform_dev": 0.0
+    },
+    {
+     "q": 3,
+     "win_mass": 1.0,
+     "bos_key_mass": 0.0,
+     "uniform_dev": 0.0
+    },
+    {
+     "q": 4,
+     "win_mass": 1.0,
+     "bos_key_mass": 0.0,
+     "uniform_dev": 0.0
+    },
+    {
+     "q": 5,
+     "win_mass": 1.0,
+     "bos_key_mass": 0.0,
+     "uniform_dev": 0.0
+    }
+   ],
+   "ov_value_dim": [
+    "is_x"
+   ],
+   "ov_output_dim": [
+    "frac_prevs"
+   ],
+   "ov_maps_is_x_to_frac_prevs": true,
+   "aggregate_mean_max_err_vs_running_mean": 0.0,
+   "D2b_realizes_select_LEQ_plus_aggregate_mean": true
+  },
+  "D2c_noops": {
+   "attn1_max_update": 0.0,
+   "mlp2_max_update": 0.0,
+   "D2c_both_identity_noops": true
+  },
+  "D3_recovered_program": {
+   "recovered": "is_x = Map(tokens == 'x'); prevs = select(indices, indices, LEQ); frac_prevs = aggregate(prevs, is_x, mean)",
+   "compiled_ground_truth": "is_x = Map(tokens == 'x'); prevs = select(indices, indices, LEQ); frac_prevs = aggregate(prevs, is_x, mean)",
+   "component_to_operation_map": {
+    "Attn 1": "no-op",
+    "MLP 1": "is_x = Map(tokens=='x')",
+    "Attn 2": "frac_prevs = aggregate(select(LEQ), is_x, mean)",
+    "MLP 2": "no-op"
+   },
+   "D3_recovered_equals_compiled_component_for_component": true
+  },
+  "DISASSEMBLY_RECOVERS_RASP_PROGRAM": true
+ },
+ "VERDICT": {
+  "build_computes_frac_prevs_exactly": true,
+  "disassembly_recovers_rasp_program": true,
+  "TRACR_ESTABLISHMENT_TIE_HOLDS": true
+ }
+}

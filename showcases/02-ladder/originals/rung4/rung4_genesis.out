@@ -1,0 +1,23 @@
+=== rung 4 GENESIS — formation of the sharing mechanism; SEL_A=[4, 4, 3, 3, 2, 6, 5, 2] SEL_B=[4, 4, 3, 3, 4, 3, 2, 4] DIFFER=[4, 5, 6, 7] ===
+
+ step   accA   accB | n_organ multi-duty gate_sep
+    0  0.122  0.125 |       0      False      1.2
+  500  1.000  1.000 |       1       True      1.0
+ 1000  1.000  1.000 |       1       True      1.3
+ 1500  1.000  1.000 |       1       True      1.4
+ 2000  1.000  1.000 |       1       True      1.5
+ 2500  1.000  1.000 |       2       True      1.5
+ 3000  1.000  1.000 |       2       True      1.6
+ 3500  1.000  1.000 |       2       True      1.7
+ 4000  1.000  1.000 |       2       True      1.8
+ 4500  1.000  1.000 |       2       True      1.9
+ 5000  1.000  1.000 |       2       True      2.0
+ 5500  1.000  1.000 |       2       True      2.0
+ 6000  1.000  1.000 |       2       True      2.1
+ 6500  1.000  1.000 |       2       True      2.2
+ 7000  1.000  1.000 |       2       True      2.3
+ 7500  1.000  1.000 |       2       True      9.2
+ 8000  1.000  1.000 |       2       True      9.2
+
+  -> the FORMATION: do the two tasks reach acc TOGETHER (sharing from the start) or one-then-the-other, and when
+     do the shared organ (n_organ>=1) + the multi-duty marker-gate (gate_sep up, md True) appear? (the genesis read).

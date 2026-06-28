@@ -1,0 +1,14 @@
+{
+  "family": "company_founders",
+  "note": "PERSON recall, NOT geography — the cross-domain discriminator. If the geography circuit transfers here (and a founder family has its own reusable circuit), h9.8 is a general subject->attribute router; if not, composition-not-lookup holds but circuits are relation-specific. Either is a real result. Single-token companies + first-name answers -> length-matched.",
+  "facts": [
+    {"prompt": "Microsoft was founded by", "target": " Bill"},
+    {"prompt": "Apple was founded by", "target": " Steve"},
+    {"prompt": "Amazon was founded by", "target": " Jeff"},
+    {"prompt": "Facebook was founded by", "target": " Mark"},
+    {"prompt": "Tesla was founded by", "target": " Elon"},
+    {"prompt": "Ford was founded by", "target": " Henry"},
+    {"prompt": "Disney was founded by", "target": " Walt"},
+    {"prompt": "Google was founded by", "target": " Larry"}
+  ]
+}

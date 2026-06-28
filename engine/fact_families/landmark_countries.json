@@ -1,0 +1,14 @@
+{
+  "family": "landmark_countries",
+  "note": "The SAME subjects as geography_landmarks but asking for the COUNTRY, not the city — an answer-GRAIN variant. Tests whether h9.8 routes the landmark to country-grain vs city-grain (it decodes to the region either way). Landmark prompts vary in token length; the runner matches same-length siblings and skips/reports the rest.",
+  "facts": [
+    {"prompt": "The Eiffel Tower is located in the country of", "target": " France"},
+    {"prompt": "The Colosseum is located in the country of", "target": " Italy"},
+    {"prompt": "The Acropolis is located in the country of", "target": " Greece"},
+    {"prompt": "The Kremlin is located in the country of", "target": " Russia"},
+    {"prompt": "The Parthenon is located in the country of", "target": " Greece"},
+    {"prompt": "The Brandenburg Gate is located in the country of", "target": " Germany"},
+    {"prompt": "The Sagrada Familia is located in the country of", "target": " Spain"},
+    {"prompt": "The Sydney Opera House is located in the country of", "target": " Australia"}
+  ]
+}

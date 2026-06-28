@@ -1,0 +1,26 @@
+{
+  "family": "matched_company",
+  "note": "MATCHED-SKELETON crossed grid, NON-GEOGRAPHY (lookup domain): The {relation} of {company} is. Only the relation WORD (founder/CEO) and the company vary, so STRUCTURE (relation) is isolated from whole-prompt difference and SUBJECT (company)/STRUCTURE/ANSWER are measured on one comparable pool. Tests whether the geography depth-pipeline (structure-mid -> subject-late) holds in a LOOKUP domain. 10 companies x 2 relations; founder!=CEO for Microsoft/Apple/Google/Disney (the STRUCTURE contrast), founder=CEO for the others.",
+  "facts": [
+    {"prompt": "The founder of Microsoft is", "target": " Bill"},
+    {"prompt": "The CEO of Microsoft is", "target": " Satya"},
+    {"prompt": "The founder of Apple is", "target": " Steve"},
+    {"prompt": "The CEO of Apple is", "target": " Tim"},
+    {"prompt": "The founder of Google is", "target": " Larry"},
+    {"prompt": "The CEO of Google is", "target": " Sundar"},
+    {"prompt": "The founder of Disney is", "target": " Walt"},
+    {"prompt": "The CEO of Disney is", "target": " Bob"},
+    {"prompt": "The founder of Amazon is", "target": " Jeff"},
+    {"prompt": "The CEO of Amazon is", "target": " Jeff"},
+    {"prompt": "The founder of Tesla is", "target": " Elon"},
+    {"prompt": "The CEO of Tesla is", "target": " Elon"},
+    {"prompt": "The founder of Facebook is", "target": " Mark"},
+    {"prompt": "The CEO of Facebook is", "target": " Mark"},
+    {"prompt": "The founder of SpaceX is", "target": " Elon"},
+    {"prompt": "The CEO of SpaceX is", "target": " Elon"},
+    {"prompt": "The founder of Twitter is", "target": " Jack"},
+    {"prompt": "The CEO of Twitter is", "target": " Jack"},
+    {"prompt": "The founder of Netflix is", "target": " Reed"},
+    {"prompt": "The CEO of Netflix is", "target": " Reed"}
+  ]
+}

@@ -1,0 +1,38 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+
+=== (A) SELECTION-MARGIN SURFACE m0(a,q) = logit[answer] - logit[other-candidate], distractors=0 ===
+    (succ for even, T for odd; the other-candidate is the parity-wrong leak. NEG/thin = fragile.)
+    a\\q      0      1      2      3      4      5      6      7
+    even  +14.8   deg    +5.2  +15.9  +15.5  +15.4  +13.9  +16.1
+    odd   +14.1   deg   +13.3  +15.1  +16.0  +15.6  +13.9  +16.1
+    even  +15.1   deg   +14.2  +16.7  +15.9  +15.8  +14.3  +16.8
+    odd   +14.2   deg   +13.7  +14.6  +16.0  +15.6  +13.9  +16.1
+    even  +14.9   deg    -7.7  +15.8  +14.5  +15.4  +14.1  +16.1
+    odd   +14.2   deg   +13.4  +15.1  +15.1  +15.5  +13.8  +16.0
+    even  +14.7   deg   +14.3  +15.7  +15.2  +14.4  +13.5  +15.9
+    odd   +14.2   deg   +13.1  +15.0  +13.7  +15.5  +14.0  +15.5
+
+    other-candidate IS the top competitor in 6/56 cells (=> the two-candidate field governs the margin)
+
+=== (B) FRAGILITY BOUNDARY: margin over 200 distractor draws -> error rate (fraction m<0) ===
+    solving m=0: cells with any negative-margin mass are the boundary; rank by error rate.
+      cell ans comp |      m0  m_mean   m_min err_rate
+       eq2   3    1 |    -7.7   -11.0   -13.3     1.00
+       eq2   3    1 |    +5.2    -4.3    -9.5     0.94
+
+    SOLVED boundary (err_rate>0.5): ['eq2', 'eq2']
+    predicted errors were (0,2)&(4,2); the full boundary names every fragile cell + its exact margin.
+
+=== (C) THE TWO MECHANISMS at q=2, a==0 mod 4 (the only fragile cells); vary each distractor token ===
+  cell (a=0,q=2): ans 3 vs leak 1, m0=+5.2 (THIN-POSITIVE -> distractor-tipped)
+    distractor pos 1: margin [np.float64(5.2), np.float64(1.0), np.float64(2.1), np.float64(-2.5), np.float64(2.5), np.float64(-3.5), np.float64(1.5), np.float64(3.0)] -> negative for [3, 5]
+    distractor pos 2: margin [np.float64(5.2), np.float64(1.2), np.float64(1.7), np.float64(-2.4), np.float64(2.6), np.float64(-3.0), np.float64(2.2), np.float64(3.2)] -> negative for [3, 5]
+    distractor pos 3: margin [np.float64(5.2), np.float64(1.4), np.float64(2.2), np.float64(-1.7), np.float64(2.6), np.float64(-1.9), np.float64(1.8), np.float64(3.4)] -> negative for [3, 5]
+  cell (a=4,q=2): ans 3 vs leak 1, m0=-7.7 (ALREADY NEGATIVE -> hard error, distractor-independent)
+    distractor pos 1: margin [np.float64(-7.7), np.float64(-10.1), np.float64(-9.8), np.float64(-10.4), np.float64(-9.0), np.float64(-10.8), np.float64(-6.8), np.float64(-9.6)] -> negative for [0, 1, 2, 3, 4, 5, 6, 7]
+    distractor pos 2: margin [np.float64(-7.7), np.float64(-10.2), np.float64(-9.8), np.float64(-10.4), np.float64(-8.9), np.float64(-10.8), np.float64(-5.5), np.float64(-9.7)] -> negative for [0, 1, 2, 3, 4, 5, 6, 7]
+    distractor pos 3: margin [np.float64(-7.7), np.float64(-10.2), np.float64(-9.5), np.float64(-10.2), np.float64(-8.9), np.float64(-10.5), np.float64(-6.6), np.float64(-9.8)] -> negative for [0, 1, 2, 3, 4, 5, 6, 7]
+
+  STRUCTURE: q=2 margins by a -> a0:+5.2 a1:+13.3 a2:+14.2 a3:+13.7 a4:-7.7 a5:+13.4 a6:+14.3 a7:+13.1  (fragile exactly at a==0 mod 4)
+
+wrote margin_surface.json

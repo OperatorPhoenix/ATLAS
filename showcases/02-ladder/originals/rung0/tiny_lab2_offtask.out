@@ -1,0 +1,25 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]
+=== (A) FULL DOMAIN MAP: err-rate over distractors for all 64 (a,q); where does generate-then-select hold? ===
+    robust cells (err<5%): 62/64 ;  broken cells (err>50%): [(0, 2, np.float64(0.92)), (4, 2, np.float64(1.0))]
+    -> generate-then-select holds across 62/64 of the input space; the ONLY breaks are [(0, 2), (4, 2)] (held-out: [True, True]).
+
+=== (B) DEGENERATE: uniform [t,t,t,t,t] (distractors = the token itself) ===
+     t  out  rule  ok | mlp0 top-2 (want {succ,T})
+     0    1     1   Y | [2, 7]  (want {1,7})
+     1    2     2   Y | [2, 4]  (want {2,2})
+     2    3     3   Y | [1, 6]  (want {3,1})
+     3    6     6   Y | [4, 5]  (want {4,6})
+     4    5     5   Y | [1, 5]  (want {5,0})
+     5    4     4   Y | [6, 4]  (want {6,4})
+     6    7     7   Y | [7, 3]  (want {7,3})
+     7    5     5   Y | [0, 6]  (want {0,5})
+
+=== (C) GENERALITY: does mlp0 generate the candidate field {succ(x),T(x)} of pos-4's token x, off-manifold? ===
+       on-task [a,0,0,0,q]: mlp0 surfaces 1.38/2 of the pos-4 candidate pair ; output==rule 100%
+       random off-manifold: mlp0 surfaces 1.25/2 of the pos-4 candidate pair ; output==rule 98%
+             uniform [t]*5: mlp0 surfaces 1.32/2 of the pos-4 candidate pair ; output==rule 100%
+
+  -> if mlp0 surfaces ~2/2 candidates and output==rule even off-manifold, generate-then-select is the model's
+     GENERAL function (it generates candidates of whatever is at pos 4, selects by pos-0 parity), not task-fit.
+
+wrote offtask.json

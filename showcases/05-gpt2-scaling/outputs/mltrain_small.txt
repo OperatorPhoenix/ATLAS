@@ -1,0 +1,5 @@
+
+================  gpt2  - cheap any-layer training via cached prefix  ================
+  (a) suffix loss (cached prefix) 4.659835 == full-model loss 4.659835  |d| 0.0e+00 [EXACT]
+  (b) cached-prefix gradient == full autograd gradient: max|d| 0.0e+00 [EXACT] (suffix backprop touches 6 of 12 blocks)
+  (c) cheap mid-layer training (15 steps, suffix only): loss 4.65984 -> 0.00357; final suffix loss == actual full loss |d| 0.0e+00 [EXACT]  (compute/step: 6 vs 12 blocks)

@@ -1,0 +1,4 @@
+================  EleutherAI/pythia-70m-deduped  (GPT-NeoX: rotary + parallel residual + erf-gelu, L=6)  ================
+  (1) SUBSTRATE CERTIFY  max|recon - model| = 1.23e-11  [PASS — the exact read GENERALIZES to GPT-NeoX] (4 prompts)
+  (2) FAN GATE-R  'The capital of France is' -> Paris vs London: logit_diff +1.5571, residual 9.45e-13  (14 signed components) [PASS]
+  VERDICT: the exact-read method is ARCHITECTURE-GENERAL (certify + fan close on GPT-NeoX).

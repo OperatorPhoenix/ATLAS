@@ -1,0 +1,20 @@
+=== frontier #3 closure: generate-then-select, EXACT (no ablation), across seeds ===
+
+  trained seed1 (saved) done
+  trained seed11 done
+  trained seed22 done
+  trained seed33 done
+
+====================================================================================================
+           model |  concentr    gap | m0 par-inv  m1 flip | ACTflip~read flip∩read
+   seed1 (saved) |       3/7   7.68 |       2.62    12.58 |         0.89       2/8
+  seed11 (fresh) |       1/8   8.51 |       2.92    11.06 |         0.98       5/8
+  seed22 (fresh) |       3/6   6.45 |       2.19      9.2 |         0.43       4/8
+  seed33 (fresh) |       2/6   4.24 |       0.87    10.36 |          0.9       2/8
+
+  READ: concentr = #q where mlp0's top-2 contributions ARE {succ,T} (candidate generator); gap = how much
+  more mlp0 writes the 2 candidates than the other 6 tokens. m0 par-inv = mlp0 parity-invariance (small=blind).
+  m1 flip = mlp1 selector strength (large+=selects succ for even, T for odd). par-SNR = parity signal in mlp1's
+  input. sel-read r / flip∩read = do the SELECTOR neurons READ the parity direction (the gate->selector wire)?
+
+wrote mechanism_closure.json

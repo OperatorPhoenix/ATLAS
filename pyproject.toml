@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-engine"
+version = "0.1.0"
+description = "The ATLAS exact-read engine — the shared instrument the showcases import."
+readme = "README.md"
+requires-python = ">=3.10"
+# Runtime deps the engine imports directly (numpy/torch in exact_atlas, transformers in native_compiler),
+# so `pip install -e .` alone is sufficient. requirements.txt is kept as the pinned reproduction/install file.
+dependencies = ["numpy", "torch", "transformers"]
+classifiers = ["License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)"]
+
+# The engine is two modules under engine/, exposed top-level so the showcases import them
+# directly (`import exact_atlas` / `import native_compiler`) after `pip install -e .`.
+[tool.setuptools]
+py-modules = ["exact_atlas", "native_compiler"]
+package-dir = {"" = "engine"}

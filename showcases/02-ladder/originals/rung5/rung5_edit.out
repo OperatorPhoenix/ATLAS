@@ -1,0 +1,9 @@
+=== rung 5 TRAJECTORY CONFIRM (native carve-outs, no ablation) — marker=2 (2nd-largest) ===
+
+  baseline: 2nd-largest acc 1.000, flip-to-max 0.000, mean (2nd-max) margin +12.91
+
+  remove mlp2: acc 0.985  flip-to-max 0.000  margin +7.93   -> non-decisive AMPLIFIER — answer survives (0.985), only the margin drops (+12.91->+7.93)
+  remove mlp1: acc 1.000  flip-to-max 0.000  margin +12.02   -> non-decisive AMPLIFIER — answer survives (1.000), only the margin drops (+12.91->+12.02)
+  remove   L0: acc 0.214  flip-to-max 0.105  margin +2.62   -> DECISIVE — acc COLLAPSES toward chance (the computation cannot form without it)
+
+  read (exact carve-outs, no mean-ablation): the DECISIVE component is ['L0'] (the comparator — removing it collapses the answer); ['mlp2', 'mlp1'] are non-decisive AMPLIFIERS (the answer survives their removal, only the confidence/margin drops). The 2nd-largest is computed in L0's value comparison; the late MLPs amplify the already-decided answer.

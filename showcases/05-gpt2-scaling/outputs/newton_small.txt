@@ -1,0 +1,5 @@
+
+================  gpt2  — low-rank Newton-direction last-layer step  ================
+  base loss 4.65984
+  GRADIENT direction (optimal step): loss 1.09106  (forecast==actual |Δ| 1.5e-14)
+  NEWTON  direction (rank≤18, optimal step): loss 0.16325  (forecast==actual |Δ| 5.8e-15)  -> NEWTON reduces loss MORE per step (Δ +0.9278)

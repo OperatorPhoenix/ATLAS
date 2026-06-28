@@ -1,0 +1,18 @@
+
+================  gpt2  — exact loss forecast at ANY layer (suffix re-forward)  ================
+  layer k | suffix blocks re-run | forecast loss | actual loss | |Δ|
+  mlp0    |  11 of 12 blocks         |     6.50373 |    6.50373 | 4.4e-15 [EXACT]
+  mlp6    |   5 of 12 blocks         |     1.76029 |    1.76029 | 3.1e-15 [EXACT]
+  mlp11   |   0 of 12 blocks         |     4.37593 |    4.37593 | 1.3e-14 [EXACT] (k=L-1: zero suffix = the ln_f-only special case)
+
+================  gpt2-medium  — exact loss forecast at ANY layer (suffix re-forward)  ================
+  layer k | suffix blocks re-run | forecast loss | actual loss | |Δ|
+  mlp0    |  23 of 24 blocks         |     6.65645 |    6.65645 | 1.4e-14 [EXACT]
+  mlp12   |  11 of 24 blocks         |     1.13744 |    1.13744 | 9.8e-15 [EXACT]
+  mlp23   |   0 of 24 blocks         |     1.02639 |    1.02639 | 4.4e-16 [EXACT] (k=L-1: zero suffix = the ln_f-only special case)
+
+================  gpt2-xl  — exact loss forecast at ANY layer (suffix re-forward)  ================
+  layer k | suffix blocks re-run | forecast loss | actual loss | |Δ|
+  mlp0    |  47 of 48 blocks         |     4.87208 |    4.87208 | 1.8e-15 [EXACT]
+  mlp24   |  23 of 48 blocks         |     0.28461 |    0.28461 | 3.3e-16 [EXACT]
+  mlp47   |   0 of 48 blocks         |     0.55521 |    0.55521 | 9.7e-15 [EXACT] (k=L-1: zero suffix = the ln_f-only special case)

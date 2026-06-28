@@ -1,0 +1,6 @@
+=== ladder certify (per-component machine-zero, base way) ===
+  rung 6  rung6        L=3 d=32 vocab=8  (24 fresh inputs)
+      attn0: 8.9e-16   mlp0: 7.8e-16
+      attn1: 1.0e-15   mlp1: 1.3e-15
+      attn2: 5.6e-16   mlp2: 1.5e-15
+      end-to-end logit: 2.0e-14   ->  per-component machine-zero PASS (worst 2.0e-14)

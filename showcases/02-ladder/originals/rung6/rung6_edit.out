@@ -1,0 +1,12 @@
+=== rung 6 EDIT / RETARGET (native carve-outs + a function-change re-optimization) ===
+(levers, pre-registered)
+  baseline m3 acc 1.000
+  E1 remove mlp2  -> m3 0.998  (pre-reg: UNCHANGED/dispensable -> OK)
+  E2 remove organ -> m3 0.253  (pre-reg: COLLAPSES/necessary  -> OK)
+
+(retarget m3: max -> MIN; reshape L1 attn + mlp1 + mlp2 on the joint objective)
+  m3 -> MIN (exhaustive DIFFER x content sets): 1.000
+  held: m0 0.999  m1 1.000  m2 (2nd-largest) 1.000
+
+  read: m3->min high + m0/m1/m2 held => clean reduce retarget (the reduce-writers had slack). m0/m1 drop =>
+  the SHARED organ coupled (the reduce lives in the copy organ's attention).

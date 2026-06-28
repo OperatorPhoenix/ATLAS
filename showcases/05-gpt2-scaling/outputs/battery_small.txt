@@ -1,0 +1,16 @@
+
+================  gpt2  — instrument mechanics battery at scale  ================
+  arch L=12 h=12 d=768; baseline logit_diff +2.5146 (== recon +2.5146)
+  A1 CAUSAL REMOVAL (direct closed-form vs the actual re-forward = answer key):
+     truly-last write mlp11 (no downstream) |Δ| = 3.3e-14  [PASS: agree to machine-zero (closed-form removal EXACT where there is no downstream)]
+     exactness boundary: last-layer heads (1 layer downstream) |Δ| [0.48, 0.015, 0.018]; early components (many layers) |Δ| [3.437, 2.03] -> divergence grows with downstream depth, correctly
+  C1 GATE TEETH: clean GATE-R residual 8.9e-16; inject +0.137 -> residual 0.1370 (CAUGHT: == injected); drop mlp11 -> residual 0.3336 (CAUGHT: == its contrib 0.334)
+  D1 CLOSED-FORM vs FINITE-DIFF (real activations): ln_jacobian err 7.5e-09 [PASS]; softmax_jacobian err 0.0e+00 [PASS]
+  E1 SOLVE MINIMALITY: solved s=3.75; is_top(s)=True, is_top(s-step)=False; true min (0.01 grid) 3.53 in (s-step, s] -> PASS (minimal to <step)
+  G1a PER-NEURON internal GATE-R (mlp6): Σneurons+bias -0.22733 == MLP DLA -0.22733  |Δ| 8.0e-16 [PASS]
+  G1b PER-HEAD sum (layer 6) == model's actual attn output: max|Δ| 8.4e-15 [PASS]
+  G1c TRAJECTORY final cumulative +2.51460 == logit_diff +2.51460  |Δ| 8.9e-16 [PASS]
+  A2 FAITHFULNESS PREDICTOR: corr(‖write‖/‖resid‖, |σfixed−σexact gap|) = +0.959 over 169 components [PASS: rel-magnitude predicts the σ-rescaling gap (canon ~+0.54)]
+
+================  gpt2  — H1 PRECISION FLOOR (certify residual vs dtype)  ================
+  certify max|recon - model|:  fp32 2.1e-04   fp64 6.3e-13   -> descends ~3e+08x with one precision step = precision-limited, NO algorithmic floor (the Substrate Principle). (numpy longdouble == float64 on this platform, so fp128 can't push further here.)

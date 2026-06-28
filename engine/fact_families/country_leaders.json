@@ -1,0 +1,14 @@
+{
+  "family": "country_leaders",
+  "note": "The DISCRIMINATOR for 'router by SUBJECT vs by OUTPUT': a country attribute (like capital/language) but the OUTPUT is a PERSON. Does it use the geography region-router (subject is a country) or a person-recall circuit (output is a person)? GPT-2 ~2019 cutoff -> 2019-era leaders. Single-token countries + first names -> length-matched.",
+  "facts": [
+    {"prompt": "The president of Russia is", "target": " Vladimir"},
+    {"prompt": "The president of France is", "target": " Emmanuel"},
+    {"prompt": "The president of America is", "target": " Donald"},
+    {"prompt": "The president of China is", "target": " Xi"},
+    {"prompt": "The president of Turkey is", "target": " Recep"},
+    {"prompt": "The president of Syria is", "target": " Bashar"},
+    {"prompt": "The president of Egypt is", "target": " Abdel"},
+    {"prompt": "The president of Mexico is", "target": " Andres"}
+  ]
+}

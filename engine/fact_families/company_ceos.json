@@ -1,0 +1,14 @@
+{
+  "family": "company_ceos",
+  "note": "FACTUAL person-recall (entity -> person), parallel to company_founders. Confirms whether the person-recall class (DLA-top is a carrier, no shadow, geography circuit does NOT transfer) is robust, or specific to founders. GPT-2 training cutoff ~2019, so targets are 2019-era CEOs. Single-token companies + first names -> length-matched.",
+  "facts": [
+    {"prompt": "The CEO of Apple is", "target": " Tim"},
+    {"prompt": "The CEO of Tesla is", "target": " Elon"},
+    {"prompt": "The CEO of Facebook is", "target": " Mark"},
+    {"prompt": "The CEO of Amazon is", "target": " Jeff"},
+    {"prompt": "The CEO of Disney is", "target": " Bob"},
+    {"prompt": "The CEO of Twitter is", "target": " Jack"},
+    {"prompt": "The CEO of Berkshire is", "target": " Warren"},
+    {"prompt": "The CEO of Microsoft is", "target": " Satya"}
+  ]
+}

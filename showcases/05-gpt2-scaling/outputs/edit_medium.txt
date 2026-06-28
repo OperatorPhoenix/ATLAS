@@ -1,0 +1,13 @@
+
+================  gpt2-medium  — edit calculus pred==actual (forecast vs the model's actual response)  ================
+  arch L=24; target 'The Kremlin is located in the city of' -> Moscow [FIX; true 'Moscow' before-rank 2]; competitor 'St'; blade dim 4096; solved value scale s=2.000
+  PRE-REGISTERED (no model run): target c_p=1.000, predicted Δlogit(Moscow)=+1.1402 -> predicted post-edit logit -74.3967
+  APPLIED -> target Moscow rank 2 -> actual post-edit rank 0; actual post-edit logit -74.3967; |pred - actual| = 2.84e-14
+  COLLATERAL (NOT orthogonalized -> real, bounded ripple; pred vs actual):
+     'The Statue of Liberty is located in the city of': c_p=+0.040  predicted Δ=+0.0452  actual Δ=+0.0452  |pred-actual|=9.9e-14
+     'The capital of France is': c_p=-0.015  predicted Δ=-0.0123  actual Δ=-0.0123  |pred-actual|=2.8e-14
+     'The capital of Japan is': c_p=+0.020  predicted Δ=+0.0159  actual Δ=+0.0159  |pred-actual|=1.4e-14
+     'The Louvre is located in the city of': c_p=+0.007  predicted Δ=+0.0064  actual Δ=+0.0064  |pred-actual|=2.8e-14
+  ortho-set max |c_p| (engineered ~0, SELF-FULFILLING): 3.97e-16
+  general-text LM loss 3.9887 -> 3.9883 (Δ -0.00040)
+  VERDICT gpt2-medium: edit CLOSES — target argmax reached, max|pred-actual| 9.9e-14 (machine-zero: pred==actual).

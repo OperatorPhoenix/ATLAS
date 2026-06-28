@@ -1,0 +1,12 @@
+=== rung 6 GENESIS (init from rung 5; m3 forming) ===
+   step |    m0    m1    m2    m3 | reduce value-gap
+      0 | 1.00  1.00  1.00  0.58 |            +0.07
+    300 | 1.00  1.00  1.00  1.00 |            +0.68  <- welded reduce
+    600 | 1.00  1.00  1.00  1.00 |            +0.70  <- welded reduce
+   1000 | 1.00  1.00  1.00  1.00 |            +0.70  <- welded reduce
+   1500 | 1.00  1.00  1.00  1.00 |            +0.71  <- welded reduce
+   2500 | 1.00  1.00  1.00  1.00 |            +0.71  <- welded reduce
+   4000 | 1.00  1.00  1.00  1.00 |            +0.71  <- welded reduce
+
+  read: m3 acc and the reduce value-gap rising TOGETHER => co-form. m3 acc first, gap later => accuracy via the
+  distributed/mlp2 path, the welded head sharpens post-convergence.

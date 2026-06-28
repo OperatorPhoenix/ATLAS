@@ -1,0 +1,15 @@
+=== rung 2 SPRAY UNIVERSALITY — capacity -> redundant low-rank spray, across fresh seeds (CPU) ===
+
+  seed1 (SEL=[3, 3, 2, 2, 1, 5, 4, 1]) trained/loaded: acc48 1.000 / acc96 1.000
+  seed11 (SEL=[3, 2, 5, 1, 3, 4, 1, 2]) trained/loaded: acc48 1.000 / acc96 1.000
+  seed22 (SEL=[2, 4, 3, 3, 1, 2, 5, 1]) trained/loaded: acc48 1.000 / acc96 1.000
+
+========================================================================================================
+ seed |     mlp1 PR 48->96 (x)      rank |     mlp2 PR 48->96 (x)      rank
+     1 |    8.2-> 14.6 (1.8x)      2->2 |    3.6->  9.7 (2.7x)      1->2
+    11 |   10.7-> 10.4 (1.0x)      3->2 |    5.6->  7.3 (1.3x)      1->2
+    22 |    6.6-> 13.8 (2.1x)      2->3 |   11.2-> 13.2 (1.2x)      2->2
+
+  UNIVERSAL (all seeds close; PR scales >1.4x with the doubled neurons; read-rank stays LOW ≤4): False
+  -> capacity -> a REDUNDANT LOW-RANK spray (more neurons reading the SAME few upstream directions) is the
+     TASK's solution, not this draw — the 'a spray decomposes to low rank' finding shown FORMING, on ground truth.

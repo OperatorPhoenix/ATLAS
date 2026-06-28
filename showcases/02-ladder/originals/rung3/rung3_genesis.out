@@ -1,0 +1,13 @@
+=== rung 3 GENESIS — the product-code formation over training; SEL1=[3, 3, 2, 2, 1, 5, 4, 1] SEL2=[3, 4, 5, 3, 2, 2, 1, 1] ===
+
+ step    acc |  readout_rank/nout | additive/interaction
+    0  0.012 |               7/64 |              33%/67%
+  500  1.000 |              10/64 |              77%/23%
+ 1000  1.000 |              11/64 |              73%/27%
+ 1500  1.000 |              12/64 |              71%/29%
+ 2000  1.000 |              13/64 |              69%/31%
+ 2500  1.000 |              13/64 |              68%/32%
+ 3000  1.000 |              13/64 |              67%/33%
+
+  -> the FORMATION: does the LOW-RANK code (readout_rank << nout) form WITH accuracy, and does the additive/
+     interaction split settle early or drift? (the genesis read).

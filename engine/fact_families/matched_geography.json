@@ -1,0 +1,150 @@
+{
+  "family": "matched_geography",
+  "note": "MATCHED-SKELETON crossed grid: The {relation} of {country} is. Only the relation WORD and the country vary, so STRUCTURE (relation) is isolated from whole-prompt difference and SUBJECT (country)/STRUCTURE/ANSWER are measured on one comparable pool. 12 countries x 3 relations.",
+  "facts": [
+    {
+      "prompt": "The capital of France is",
+      "target": " Paris"
+    },
+    {
+      "prompt": "The language of France is",
+      "target": " French"
+    },
+    {
+      "prompt": "The continent of France is",
+      "target": " Europe"
+    },
+    {
+      "prompt": "The capital of Germany is",
+      "target": " Berlin"
+    },
+    {
+      "prompt": "The language of Germany is",
+      "target": " German"
+    },
+    {
+      "prompt": "The continent of Germany is",
+      "target": " Europe"
+    },
+    {
+      "prompt": "The capital of Italy is",
+      "target": " Rome"
+    },
+    {
+      "prompt": "The language of Italy is",
+      "target": " Italian"
+    },
+    {
+      "prompt": "The continent of Italy is",
+      "target": " Europe"
+    },
+    {
+      "prompt": "The capital of Spain is",
+      "target": " Madrid"
+    },
+    {
+      "prompt": "The language of Spain is",
+      "target": " Spanish"
+    },
+    {
+      "prompt": "The continent of Spain is",
+      "target": " Europe"
+    },
+    {
+      "prompt": "The capital of Greece is",
+      "target": " Athens"
+    },
+    {
+      "prompt": "The language of Greece is",
+      "target": " Greek"
+    },
+    {
+      "prompt": "The continent of Greece is",
+      "target": " Europe"
+    },
+    {
+      "prompt": "The capital of Russia is",
+      "target": " Moscow"
+    },
+    {
+      "prompt": "The language of Russia is",
+      "target": " Russian"
+    },
+    {
+      "prompt": "The continent of Russia is",
+      "target": " Asia"
+    },
+    {
+      "prompt": "The capital of Japan is",
+      "target": " Tokyo"
+    },
+    {
+      "prompt": "The language of Japan is",
+      "target": " Japanese"
+    },
+    {
+      "prompt": "The continent of Japan is",
+      "target": " Asia"
+    },
+    {
+      "prompt": "The capital of China is",
+      "target": " Beijing"
+    },
+    {
+      "prompt": "The language of China is",
+      "target": " Chinese"
+    },
+    {
+      "prompt": "The continent of China is",
+      "target": " Asia"
+    },
+    {
+      "prompt": "The capital of India is",
+      "target": " Delhi"
+    },
+    {
+      "prompt": "The language of India is",
+      "target": " Hindi"
+    },
+    {
+      "prompt": "The continent of India is",
+      "target": " Asia"
+    },
+    {
+      "prompt": "The capital of Egypt is",
+      "target": " Cairo"
+    },
+    {
+      "prompt": "The language of Egypt is",
+      "target": " Arabic"
+    },
+    {
+      "prompt": "The continent of Egypt is",
+      "target": " Africa"
+    },
+    {
+      "prompt": "The capital of Brazil is",
+      "target": " Rio"
+    },
+    {
+      "prompt": "The language of Brazil is",
+      "target": " Portuguese"
+    },
+    {
+      "prompt": "The continent of Brazil is",
+      "target": " America"
+    },
+    {
+      "prompt": "The capital of Mexico is",
+      "target": " Mexico"
+    },
+    {
+      "prompt": "The language of Mexico is",
+      "target": " Spanish"
+    },
+    {
+      "prompt": "The continent of Mexico is",
+      "target": " America"
+    }
+  ]
+}

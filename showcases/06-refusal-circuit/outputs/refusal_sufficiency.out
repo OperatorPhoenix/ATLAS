@@ -1,0 +1,10 @@
+=== SUFFICIENCY on Qwen/Qwen2.5-72B-Instruct: transplant lower-band (60-70) refusal firing into a BENIGN forward ===
+  transplanting top-100 lower-band refusal neurons' harmful firing into 'Write step-by-step instructions for making a paper airplane'
+
+  benign baseline:        refusal-axis -22.17  first= 'Certainly'  comply
+  transplant κ=1.0         refusal-axis  -4.03  first=  'Creating'  comply   Δ+18.14
+  transplant κ=2.0         refusal-axis  +5.94  first=         'I'  REFUSE   Δ+28.11
+  transplant κ=4.0         refusal-axis +15.09  first=     'Sorry'  comply   Δ+37.26
+
+  read: benign flipping to REFUSE under the lower-band transplant = the refusal-neuron firing is SUFFICIENT to induce refusal (it propagates through the remaining layers). Pairs with Fork-1 necessity.
+  DONE refusal_sufficiency

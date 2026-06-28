@@ -1,0 +1,9 @@
+=== rung 5 UNIVERSALITY — comparator (exact QK) + MLP-written 2nd-largest, across fresh 3-task seeds ===
+
+  seed1: acc [1.0, 1.0, 1.0] | comparator = h0.1 (QK-vs-value corr +0.82) | top 2nd-largest writer = h1.0 (ATTN)
+  seed11: acc [1.0, 1.0, 0.996] | comparator = h0.2 (QK-vs-value corr +0.72) | top 2nd-largest writer = h1.1 (ATTN)
+  seed22: acc [1.0, 1.0, 1.0] | comparator = h0.0 (QK-vs-value corr +0.63) | top 2nd-largest writer = h1.0 (ATTN)
+
+  UNIVERSAL (all seeds: a value-monotonic L0 comparator |corr|>0.6 AND all 3 tasks close): True
+  comparator heads ['h0.1', 'h0.2', 'h0.0'] (corr [0.82, 0.72, 0.63]); top 2nd-largest writers ['h1.0', 'h1.1', 'h1.0'] (MLP in the saved extension via rung-4 reuse, ATTN from scratch)
+  -> COMPARE (a value-weighted L0 head) + elimination is the TASK's solution; the comparator head + the WRITER SUBSTRATE (MLP vs attn, set by rung-4 reuse) are instance-variable realization.

@@ -1,0 +1,26 @@
+=== rung 1 ROUTER REDUNDANCY (native, no ablation) — SEL=[3, 3, 2, 2, 1, 5, 4, 1]; content=[4, 7, 1, 6, 2]; read lands at pos6 ===
+
+(1) EXACT per-L0-head K-composition routing into the L1 dereference (off the account, no ablation):
+  h0.3: K-comp +0.261  (76% of the routing)
+  h0.0: K-comp +0.063  (18% of the routing)
+  h0.1: K-comp +0.014  (4% of the routing)
+  h0.2: K-comp -0.006  (2% of the routing)
+  -> the router is CONCENTRATED on h0.3 (76%); the copy (rung2) was DISTRIBUTED (all 4 L1 heads) — a clean structural contrast read off the account.
+
+(2) NATIVE REDUNDANCY — the L1 routing margin (attn->SEL[s] over the runner-up content pos) vs each L0 head's K-comp contribution toward it (no group-kill):
+    mean routing margin (over the dereferencing L1 reads, n=32) +0.983; per-L0-head mean contribution toward it:
+      h0.3: +0.519  (margin +0.983 > contribution => single-loss survivable)
+      h0.0: +0.126  (margin +0.983 > contribution => single-loss survivable)
+      h0.1: +0.026  (margin +0.983 > contribution => single-loss survivable)
+      h0.2: -0.013  (margin +0.983 > contribution => single-loss survivable)
+    -> native redundancy (each removal an EXACT from-weights pattern recompute, not mean-ablation): every single-head loss is survivable (margin > each head's contribution) -> the route is OVER-DETERMINED, redundant to any single-head loss; the SHARE concentrates on h0.3 (1) yet the margin survives its loss (margin +0.983 > +0.519).
+
+(3) WHERE THE MARGIN COMES FROM — exact JOINT removal from the L1 keys (recompute the pattern, no ablation):
+      full routing margin                  +0.983
+      − none (zero-write sanity)           +0.983  (== full)
+      − all L0 attention (keys)            +0.405
+      − MLP0 (keys)                        +0.669
+      − both L0 attention + MLP0 (keys)    -0.169
+    -> the pointer signal IN THE L1 KEYS is co-carried by the L0-attention write and the MLP0 write — removing either leaves a positive margin, removing both tips it (a depth-2 decomposition of the key residual). This is the KEY-RESIDUAL composition, NOT a causal-independence test: whether MLP0 re-derives the pointer or relays L0's is an unrun read (the exact re-forward with L0 zeroed). Read from the weights, no ablation.
+
+RUNG-1 ROUTER REDUNDANCY (native): h0.3 carries the largest routing SHARE (K-comp 76%), but the L1 routing margin (+0.983) exceeds even its contribution (+0.519) — concentrated in share, yet redundant to any single-head loss, read exactly from the weights with no ablation. The structural contrast to the distributed copy (rung2) holds.

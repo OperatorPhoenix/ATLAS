@@ -1,0 +1,55 @@
+{
+ "end_to_end_logit_err": 1.1102230246251565e-14,
+ "mlp0_output_err": 3.3306690738754696e-16,
+ "mlp1_output_err": 4.440892098500626e-16,
+ "neurons": {
+  "eq2->3": {
+   "mlp0_top_candidate_writers": [
+    39,
+    43,
+    40
+   ],
+   "mlp1_top_selectors": [
+    38,
+    43,
+    45
+   ]
+  },
+  "oq2->1": {
+   "mlp0_top_candidate_writers": [
+    39,
+    43,
+    3
+   ],
+   "mlp1_top_selectors": [
+    45,
+    11,
+    16
+   ]
+  },
+  "eq5->6": {
+   "mlp0_top_candidate_writers": [
+    6,
+    5,
+    31
+   ],
+   "mlp1_top_selectors": [
+    21,
+    47,
+    34
+   ]
+  },
+  "oq5->4": {
+   "mlp0_top_candidate_writers": [
+    6,
+    5,
+    27
+   ],
+   "mlp1_top_selectors": [
+    46,
+    47,
+    34
+   ]
+  }
+ }
+}

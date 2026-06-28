@@ -1,0 +1,23 @@
+=== rung 5 NATIVE READ — readout_subspace (EXACT separation, no trained probe) of value-at-rank in mlp2's hidden ===
+
+  rank                   |  between_frac (separation) |  readout_rank
+  ------------------------------------------------------------------
+  rank 0 (smallest)       |                      0.110 |             1
+  rank 1 (mid)       |                      0.326 |             1  <- 2nd-SMALLEST
+  rank 2 (mid)       |                      0.543 |             2
+  rank 3 (mid)       |                      0.831 |             2  <- 2nd-largest (the answer)
+  rank 4 (largest)       |                      0.287 |             2
+  [between_frac = between-class variance / total — the EXACT readability of that rank's value off the hidden]
+
+=== how the PROJECTION works — neuron_decompose on the (2nd-largest OVER 2nd-smallest) write, 6 inputs ===
+  [which neurons carry the selection write; do those carriers ALSO suppress the 2nd-smallest = clean re-aim?]
+  in0 (2nd-large 5, 2nd-small 2): mlp2 write +10.37 (GATE-R ok=True); PR 10.8/48; 90% in 17 neurons; carrier-overlap(large-write vs small-write) 1.00
+  in1 (2nd-large 5, 2nd-small 3): mlp2 write +11.84 (GATE-R ok=True); PR 10.1/48; 90% in 17 neurons; carrier-overlap(large-write vs small-write) 1.00
+  in2 (2nd-large 5, 2nd-small 2): mlp2 write +11.02 (GATE-R ok=True); PR 9.9/48; 90% in 19 neurons; carrier-overlap(large-write vs small-write) 1.00
+  in3 (2nd-large 5, 2nd-small 1): mlp2 write +7.32 (GATE-R ok=True); PR 12.3/48; 90% in 21 neurons; carrier-overlap(large-write vs small-write) 1.00
+  in4 (2nd-large 6, 2nd-small 2): mlp2 write +11.03 (GATE-R ok=True); PR 9.1/48; 90% in 17 neurons; carrier-overlap(large-write vs small-write) 1.00
+  in5 (2nd-large 5, 2nd-small 2): mlp2 write +10.70 (GATE-R ok=True); PR 10.3/48; 90% in 19 neurons; carrier-overlap(large-write vs small-write) 1.00
+
+  mean PR 10.4/48; mean carrier-overlap 1.00
+  read: HIGH overlap -> the SAME neurons that write the 2nd-largest also gate the 2nd-smallest (a re-aim of those
+        rows could flip it); LOW overlap -> disjoint, the small-write lives in different (fuzzy) neurons.

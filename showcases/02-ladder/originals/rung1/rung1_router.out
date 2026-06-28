@@ -1,0 +1,29 @@
+=== rung 1 ROUTER trace (hop A) — SEL=[3, 3, 2, 2, 1, 5, 4, 1]; content=[4, 7, 1, 6, 2]; the read lands at pos6 ===
+
+(A) WHERE pos0 is read — per L0 head: mean attention->pos0 by QUERY position, and the s-variance of its write
+  h0.0: attn->pos0 by query [1.   0.99 0.8  0.1  0.01 0.01 0.1 ] ; write s-variance by pos [0.65 0.65 0.56 0.06 0.01 0.   0.07] (content-pos s-broadcast 1.29)
+  h0.1: attn->pos0 by query [1.   0.99 0.83 0.4  0.   0.08 0.06] ; write s-variance by pos [0.56 0.56 0.6  0.33 0.01 0.05 0.04] (content-pos s-broadcast 1.54)
+  h0.2: attn->pos0 by query [1.   0.77 0.41 0.23 0.01 0.06 0.16] ; write s-variance by pos [0.39 0.3  0.16 0.09 0.01 0.03 0.06] (content-pos s-broadcast 0.59)
+  h0.3: attn->pos0 by query [1.   0.99 0.95 0.95 0.03 0.91 0.01] ; write s-variance by pos [1.12 1.12 1.12 1.1  0.03 1.06 0.01] (content-pos s-broadcast 4.42)
+  -> the L0 ROUTER (most s-broadcast into the content positions) = h0.3
+
+(B) ROUTING CHANNEL — does each L0 head route the L1 dereference via the content KEYS (K-comp) or the pos6 QUERY (Q-comp)?
+  h0.0 -> L1 block: K-comp +0.063 vs Q-comp -0.000  -> routes via K-comp (content KEYS)
+  h0.1 -> L1 block: K-comp +0.014 vs Q-comp +0.001  -> routes via K-comp (content KEYS)
+  h0.2 -> L1 block: K-comp -0.006 vs Q-comp -0.000  -> routes via K-comp (content KEYS)
+  h0.3 -> L1 block: K-comp +0.261 vs Q-comp +0.000  -> routes via K-comp (content KEYS)
+
+(C1) POINTER REGISTER (L1 dereference attention) — same-SEL selectors route IDENTICALLY iff a shared 5-state register
+  h1.0: pos6 peak per s [3, 3, 2, 2, 1, 5, 4, 1] (want SEL [3, 3, 2, 2, 1, 5, 4, 1]; lands=True); within-SEL cos 1.0000 >> across-SEL 0.0000
+  h1.1: pos6 peak per s [3, 3, 2, 2, 1, 5, 4, 1] (want SEL [3, 3, 2, 2, 1, 5, 4, 1]; lands=True); within-SEL cos 1.0000 >> across-SEL 0.0002
+  h1.2: pos6 peak per s [3, 3, 2, 2, 1, 5, 4, 1] (want SEL [3, 3, 2, 2, 1, 5, 4, 1]; lands=True); within-SEL cos 0.9861 >> across-SEL 0.0260
+  h1.3: pos6 peak per s [3, 3, 2, 2, 1, 5, 4, 1] (want SEL [3, 3, 2, 2, 1, 5, 4, 1]; lands=True); within-SEL cos 1.0000 >> across-SEL 0.0001
+
+(C2) THE BROADCAST POINTER (content-position residual entering block 1, s-dependent part) — same-SEL identical?
+  content pos1: s-dep residual within-SEL cos +0.967 vs across-SEL -0.239
+  content pos2: s-dep residual within-SEL cos +0.978 vs across-SEL -0.248
+  content pos3: s-dep residual within-SEL cos +0.979 vs across-SEL -0.233
+  content pos4: s-dep residual within-SEL cos +0.703 vs across-SEL -0.196
+  content pos5: s-dep residual within-SEL cos +0.945 vs across-SEL -0.232
+
+RUNG-1 ROUTER: read the selector at pos0 (A), the routing channel (B), and the pointer-register / one-vs-eight collapse via the SEL collisions (C). Read the numbers; the printed label is a pointer, not a verdict.

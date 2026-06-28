@@ -1,0 +1,8 @@
+=== rung 3 READ (native exact) — the readout geometry over 64 outputs; d_model=32 ===
+
+(A) CODE readout_rank = 15 over 64 outputs (between-frac 0.989); 15 << 64 -> a LEARNED CODE over many, NOT a lookup (an EXACT read, no control).
+
+(B) CODE STRUCTURE (native, off the residual geometry — additive vs interaction):
+    additive (A[c1]+B[c2]) explains 60% of the between-cell variance; INTERACTION 40% (rank 12). -> a low-rank code with REAL c1xc2 INTERACTION (NOT a clean additive product — the honest read).
+
+RUNG-3 READ (native exact): the model uses a LOW-RANK CODE over 64 outputs (readout_rank 15 << 64, and << d_model 32 = the dense ceiling — NOT a lookup), read as a MEASURED INTEGER off the readout geometry, no control experiment. The code's internal structure: 60% additive c1+c2 + 40% interaction.

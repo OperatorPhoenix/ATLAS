@@ -1,0 +1,26 @@
+
+================  gpt2  — loss-aware pruning forecast  ================
+  base loss 4.65984; forecast exact loss cost of pruning each of 48 components (MLPs + heads in layers [0, 6, 11]):
+     cheapest to prune: [('mlp8', -0.0762), ('h0.6', -0.0458), ('h0.11', -0.0418)]
+     costliest to prune: [('h0.7', 0.8589), ('h0.10', 1.249), ('mlp0', 2.4914)]
+  prune the 12 cheapest as a SET: FORECAST Δloss -0.13083 (vs naive sum-of-singles -0.29128 -> interactions), ACTUAL -0.13083  |Δ| 1.8e-15 [EXACT]
+  -> the exact loss of pruning the set is known BEFORE pruning (WITHIN budget 0.2); chosen without running the pruned model.
+
+================  gpt2-medium  — loss-aware pruning forecast  ================
+  base loss 4.23418; forecast exact loss cost of pruning each of 72 components (MLPs + heads in layers [0, 12, 23]):
+     cheapest to prune: [('mlp17', -0.1158), ('mlp1', -0.0858), ('mlp13', -0.0401)]
+     costliest to prune: [('mlp18', 0.1304), ('mlp20', 0.1534), ('mlp0', 3.5958)]
+  prune the 12 cheapest as a SET: FORECAST Δloss -0.35494 (vs naive sum-of-singles -0.42115 -> interactions), ACTUAL -0.35494  |Δ| 4.9e-15 [EXACT]
+  -> the exact loss of pruning the set is known BEFORE pruning (WITHIN budget 0.2); chosen without running the pruned model.
+
+================  gpt2-xl  — loss-aware pruning forecast  ================
+  base loss 4.15527; forecast exact loss cost of pruning each of 123 components (MLPs + heads in layers [0, 24, 47]):
+     cheapest to prune: [('mlp29', -0.0654), ('mlp28', -0.056), ('mlp35', -0.0525)]
+     costliest to prune: [('mlp45', 0.0877), ('mlp9', 0.0936), ('mlp0', 9.5636)]
+  prune the 12 cheapest as a SET: FORECAST Δloss -0.36505 (vs naive sum-of-singles -0.41130 -> interactions), ACTUAL -0.36505  |Δ| 0.0e+00 [EXACT]
+  -> the exact loss of pruning the set is known BEFORE pruning (WITHIN budget 0.2); chosen without running the pruned model.
+
+==== PRUNING-FORECAST SUMMARY ====
+          gpt2  set-prune forecast -0.13083 == actual -0.13083 (|Δ| 2e-15)
+   gpt2-medium  set-prune forecast -0.35494 == actual -0.35494 (|Δ| 5e-15)
+       gpt2-xl  set-prune forecast -0.36505 == actual -0.36505 (|Δ| 0e+00)

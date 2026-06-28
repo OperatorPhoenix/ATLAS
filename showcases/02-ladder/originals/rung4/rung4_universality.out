@@ -1,0 +1,18 @@
+=== rung 4 UNIVERSALITY — the SHARING mechanism read off the exact account, across fresh seeds (CPU) ===
+
+  seed1 (saved) read
+  seed11 trained (acc 1.0000) + read
+  seed22 trained (acc 1.0000) + read
+  seed33 trained (acc 1.0000) + read
+
+==============================================================================================================
+          model |    acc |    organ heads |   block | multi-duty |  marker-gate (sep) |  K-comp  Q-comp
+  seed1 (saved) |  1.000 |         [0, 3] |   16/16 |       True | h0.1 (   9.2x) |  +0.189  +0.011
+  seed11 (fresh) |  1.000 |   [0, 1, 2, 3] |   16/16 |       True | h0.2 (   1.2x) |  +0.051  +0.002
+  seed22 (fresh) |  1.000 |   [0, 1, 2, 3] |   16/16 |       True | h0.1 (   2.5x) |  +0.065  +0.000
+  seed33 (fresh) |  1.000 |   [0, 1, 2, 3] |   16/16 |       True | h0.0 (   1.7x) |  +0.034  -0.003
+
+  UNIVERSAL (all seeds: a SHARED copy organ exists [block>=15/16], routing is MULTI-DUTY on DIFFER [functional], K-comp >> Q-comp): True
+  REALIZATION (instance-variable): gate_sep [9.2, 1.2, 2.5, 1.7]x, n_organ [2, 4, 4, 4], best single head [16, 16, 16, 16]/16 (a single head landing 16/16 is one realization; the BLOCK always lands).
+  -> a SHARED copy organ (block grain) + MULTI-DUTY (task-conditional) routing is the TASK's solution, not this draw.
+     INSTANCE-VARIABLE realization: which/how-many organ heads, the marker-gate concentration, the specific maps.

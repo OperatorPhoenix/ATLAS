@@ -1,0 +1,25 @@
+=== rung 1 EDIT — manipulate the pointer, PRE-REGISTERED, survives contact; SEL=[3, 3, 2, 2, 1, 5, 4, 1] ===
+
+E1 POINTER-SWAP (register {0,1,2,3,5} keys s0<-s1): PRE-REG output = X[SEL[s1]]; all 56 ordered pairs
+  56/56 re-point exactly
+
+E2 WITHIN-REGISTER NO-OP (swap within a SEL group): PRE-REG output UNCHANGED = X[SEL[s0]]
+  s0=0 <- s1=1 (both SEL3): PRE-REG 1 (=clean 1), actual 1 : True
+  s0=1 <- s1=0 (both SEL3): PRE-REG 1 (=clean 1), actual 1 : True
+  s0=2 <- s1=3 (both SEL2): PRE-REG 7 (=clean 7), actual 7 : True
+  s0=3 <- s1=2 (both SEL2): PRE-REG 7 (=clean 7), actual 7 : True
+  s0=4 <- s1=7 (both SEL1): PRE-REG 4 (=clean 4), actual 4 : True
+  s0=7 <- s1=4 (both SEL1): PRE-REG 4 (=clean 4), actual 4 : True
+
+E3 CHANNEL ASYMMETRY (K vs Q): PRE-REG register-KEY patch re-points; pos6-QUERY patch INERT
+  s0=0 <- s1=5: KEY-patch 2 (re-point 2) | QUERY-patch 1 (inert 1) : True
+  s0=4 <- s1=2: KEY-patch 7 (re-point 7) | QUERY-patch 4 (inert 4) : True
+  s0=2 <- s1=6: KEY-patch 6 (re-point 6) | QUERY-patch 7 (inert 7) : True
+
+CLOSE (debug-not-defend) — the naive content-only splice {1,2,3,4,5}:
+  naive splice: 51/56; failures by TARGET SEL value {4: 3, 5: 2} (clustered on SEL=4, the pos4-no-broadcast value)
+  clean s=6          L1 peaks [4, 4, 4, 4] (want all SEL[6]=4)
+  splice REG  (2<-6) L1 peaks [4, 4, 4, 4] (PRE-REG all 4)
+  splice NAIVE(2<-6) L1 peaks [0, 0, 0, 0] (off 4: pos0 unpatched + pos4 spuriously patched)
+
+RUNG 1 EDIT: group-grain pointer-swap 56/56; within-register no-op True; K/Q asymmetry True; naive-splice falsification named + closed to the register {0,1,2,3,5}. Every lever pre-registered, survives contact.

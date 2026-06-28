@@ -1,0 +1,53 @@
+{
+ "rung": 2,
+ "design": "WIDEN on the identical task (single-axis: n_inner 48->96; capacity grows, attention held fixed)",
+ "delta_axis": "width (MLP neurons)",
+ "function": "ans(X)=X[SEL[X[0]]] (IDENTICAL to rung 1)",
+ "T2": [
+  7,
+  2,
+  1,
+  6,
+  0,
+  4,
+  3,
+  5
+ ],
+ "SEL": [
+  3,
+  3,
+  2,
+  2,
+  1,
+  5,
+  4,
+  1
+ ],
+ "n_content": 5,
+ "content_space": 32768,
+ "n_params": 32416,
+ "config": {
+  "vocab_size": 8,
+  "n_positions": 7,
+  "n_embd": 32,
+  "n_layer": 3,
+  "n_head": 4,
+  "n_inner": 96
+ },
+ "rung1_config": {
+  "n_inner": 48,
+  "n_params": 23056
+ },
+ "fresh_content_acc": 1.0,
+ "per_selector_acc": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "recipe": "seed1/AdamW2e-3/5000/batch256 (== rung1, n_inner doubled)"
+}

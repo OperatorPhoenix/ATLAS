@@ -1,0 +1,16 @@
+{
+  "family": "country_languages",
+  "note": "Geography-ADJACENT attribute (official language, not a place). Tests whether the region-router circuit (h9.8 etc.) serves a non-spatial country attribute. Single-token countries -> all length-matched.",
+  "facts": [
+    {"prompt": "The official language of France is", "target": " French"},
+    {"prompt": "The official language of Germany is", "target": " German"},
+    {"prompt": "The official language of Spain is", "target": " Spanish"},
+    {"prompt": "The official language of Italy is", "target": " Italian"},
+    {"prompt": "The official language of Japan is", "target": " Japanese"},
+    {"prompt": "The official language of Russia is", "target": " Russian"},
+    {"prompt": "The official language of China is", "target": " Chinese"},
+    {"prompt": "The official language of Greece is", "target": " Greek"},
+    {"prompt": "The official language of Poland is", "target": " Polish"},
+    {"prompt": "The official language of Portugal is", "target": " Portuguese"}
+  ]
+}

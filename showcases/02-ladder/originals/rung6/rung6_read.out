@@ -1,0 +1,39 @@
+=== rung 6 READ — m3 = max(content[SEL_A], content[SEL_B]); a fan-of-fans ===
+(A) THE REDUCE — fan: who writes the LARGER pointed value over the smaller? (target=max, foil=min, DIFFER selectors)
+  (closure) exact decomposition residual worst: 7.1e-15 (-> 0 by construction)
+      mlp2 | mean DLA(max-min)  +5.397  <- WRITES max over min (the REDUCE)
+      h1.0 | mean DLA(max-min)  +2.991  <- WRITES max over min (the REDUCE)
+      h1.3 | mean DLA(max-min)  +2.713  <- WRITES max over min (the REDUCE)
+      mlp1 | mean DLA(max-min)  +2.160  <- WRITES max over min (the REDUCE)
+      h2.2 | mean DLA(max-min)  +1.766  <- WRITES max over min (the REDUCE)
+      h1.2 | mean DLA(max-min)  +1.081  <- WRITES max over min (the REDUCE)
+      h2.1 | mean DLA(max-min)  +0.697  <- WRITES max over min (the REDUCE)
+      mlp0 | mean DLA(max-min)  +0.457
+      h0.1 | mean DLA(max-min)  +0.101
+      h0.3 | mean DLA(max-min)  +0.097
+      h0.0 | mean DLA(max-min)  +0.066
+      h2.0 | mean DLA(max-min)  -0.009
+      h0.2 | mean DLA(max-min)  -0.026
+      h1.1 | mean DLA(max-min)  -0.072
+      h2.3 | mean DLA(max-min)  -0.151
+
+(B) THE LOCATE — from-weights attn at read_pos to the SEL_A[s] and SEL_B[s] positions (avg over DIFFER), per L1 head:
+      head | marker | attn->SEL_A pos | attn->SEL_B pos
+    h1.0 |     m0 |           0.909 |           0.066  <- locate carrier
+    h1.0 |     m1 |           0.010 |           0.968  <- locate carrier
+    h1.0 |     m3 |           0.551 |           0.403  <- locate carrier
+
+    h1.1 |     m0 |           0.005 |           0.015
+    h1.1 |     m1 |           0.043 |           0.009
+    h1.1 |     m3 |           0.006 |           0.014
+
+    h1.2 |     m0 |           0.895 |           0.079  <- locate carrier
+    h1.2 |     m1 |           0.021 |           0.951  <- locate carrier
+    h1.2 |     m3 |           0.433 |           0.488  <- locate carrier
+
+    h1.3 |     m0 |           0.912 |           0.062  <- locate carrier
+    h1.3 |     m1 |           0.023 |           0.940  <- locate carrier
+    h1.3 |     m3 |           0.604 |           0.319  <- locate carrier
+
+  read: m3's REDUCE = the (A) writer; m3's LOCATE = the (B) heads attending BOTH SEL positions (= m0's locate +
+  m1's locate, the SAME copy organ). If both hold off the exact account, m3 is a fan-of-fans from shared parts.

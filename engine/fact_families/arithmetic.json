@@ -1,0 +1,14 @@
+{
+  "family": "arithmetic",
+  "note": "NON-FACTUAL: procedural/numeric (a computation, not a lookup). GPT-2-small is weak at arithmetic, so expect low ranks / DISTRIBUTED verdicts -> tests whether the tool correctly reports 'no clean circuit' when the model can't do the task. Single-token number words -> length-matched.",
+  "facts": [
+    {"prompt": "Two plus two equals", "target": " four"},
+    {"prompt": "Three plus four equals", "target": " seven"},
+    {"prompt": "Five plus three equals", "target": " eight"},
+    {"prompt": "Six plus three equals", "target": " nine"},
+    {"prompt": "Four plus two equals", "target": " six"},
+    {"prompt": "Two plus three equals", "target": " five"},
+    {"prompt": "Five plus five equals", "target": " ten"},
+    {"prompt": "Six plus six equals", "target": " twelve"}
+  ]
+}

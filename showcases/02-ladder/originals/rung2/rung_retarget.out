@@ -1,0 +1,7 @@
+=== rung 2 RETARGET — selector 0 (SEL 3, pos 3) -> route like selector 5 (SEL 5, pos 5) ===
+  PRE-REGISTER: selector-0 output becomes X[5] (was X[3]); selectors 1-7 unchanged X[SEL[s]].
+
+  selector 0: clean output == X[SEL[0]]=X[3]  500/500  ->  AFTER retarget == X[SEL[5]]=X[5]  500/500
+  selectors 1-7 (unedited): output == X[SEL[s]]  420/420 (unchanged — the retarget is selector-specific)
+
+RUNG-2 RETARGET: the full I/O pre-registered and verified — selector 0 -> X[5] (500/500), others unchanged (420/420): True. (Grain: pointer-INSTALL, not a weight edit — the rung's SEL is the distributed router, not an isolated weight store like the base's lookup T. The function-change calculus holds.)

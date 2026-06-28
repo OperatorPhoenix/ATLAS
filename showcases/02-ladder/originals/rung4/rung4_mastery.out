@@ -1,0 +1,44 @@
+=== rung 4 MASTERY ===
+(A) THE MARKER-GATE MECHANISM — L0 router broadcast = base(s)[m0] + shift(m,s); the shift re-points on DIFFER only
+   s    set | ||router shift m1-m0|| (content pos) | carried by: h0.1 / h0.3 | re-points L1 peak SEL_A->SEL_B?
+   0  AGREE |                              0.204 | h0.1 0.15 / h0.3 0.14 | m0->4(A4) m1->4(B4) re-pt=True
+   1  AGREE |                              0.532 | h0.1 0.52 / h0.3 0.14 | m0->4(A4) m1->4(B4) re-pt=True
+   2  AGREE |                              0.997 | h0.1 0.99 / h0.3 0.14 | m0->3(A3) m1->3(B3) re-pt=True
+   3  AGREE |                              1.524 | h0.1 1.52 / h0.3 0.14 | m0->3(A3) m1->3(B3) re-pt=True
+   4 DIFFER |                              5.167 | h0.1 5.17 / h0.3 0.14 | m0->2(A2) m1->4(B4) re-pt=True
+   5 DIFFER |                              4.634 | h0.1 4.63 / h0.3 0.14 | m0->6(A6) m1->3(B3) re-pt=True
+   6 DIFFER |                              2.148 | h0.1 2.14 / h0.3 0.14 | m0->5(A5) m1->2(B2) re-pt=True
+   7 DIFFER |                              5.106 | h0.1 5.10 / h0.3 0.14 | m0->2(A2) m1->4(B4) re-pt=True
+  -> the marker-gate = h0.1 attends pos0 (the marker, attn->pos0 high + marker-var 0.49 from rung4 read) and its OV writes the re-pointing SHIFT (carried by h0.1 >> h0.3's constant 0.14); the shift moves the dereference SEL_A->SEL_B ONLY where the maps disagree (DIFFER). Causally PROVEN by D1 (disable h0.1's shift -> task A). gate = marker(h0.1) x selector.
+
+(B) THE L2 WRITERS — read-pos attention peak per head: pos p (re-dereference content[p]) vs read-pos (re-read the L1 answer)
+  h2.0: attends the pointer p (re-dereference) 0/16 ; attends read-pos (re-read L1 answer) 0/16
+  h2.1: attends the pointer p (re-dereference) 13/16 ; attends read-pos (re-read L1 answer) 0/16
+  h2.2: attends the pointer p (re-dereference) 15/16 ; attends read-pos (re-read L1 answer) 0/16
+  h2.3: attends the pointer p (re-dereference) 0/16 ; attends read-pos (re-read L1 answer) 0/16
+
+(C) THE MLPs — do mlp1/mlp2 BOOST the already-copied token, or compute? (raw-answer DLA + discriminative target-foil DLA)
+  mlp0: raw-answer DLA -0.123 (general boost), discriminative target-foil DLA +0.531 -> minor (not a booster)
+  mlp1: raw-answer DLA +3.023 (general boost), discriminative target-foil DLA +3.533 -> BOOSTS the copied token (writer)
+  mlp2: raw-answer DLA +0.611 (general boost), discriminative target-foil DLA +2.325 -> BOOSTS the copied token (writer)
+
+(D) EDIT MASTERY — predict the outcome of editing the NEW pieces, PRE-REGISTERED
+  D1 DISABLE MARKER-GATE (splice h0.1's marker-shift to its m=0 write): PRE-REG m=1 DIFFER -> task A (content[SEL_A[s]]); AGREE unchanged
+    m=1 s=4: PRE-REG task A content[SEL_A=2]=4, actual 4 : True
+    m=1 s=5: PRE-REG task A content[SEL_A=6]=2, actual 2 : True
+    m=1 s=6: PRE-REG task A content[SEL_A=5]=6, actual 6 : True
+    m=1 s=7: PRE-REG task A content[SEL_A=2]=4, actual 4 : True
+    -> disabling h0.1's marker-shift collapses m=1 DIFFER to task A (h0.1 IS the marker-gate, head grain): True
+  D2 REMOVE mlp1 (recon_forward, ZEROED — the carve-out, no ablation): PRE-REG the answer SURVIVES (co-carried writer pool), not a flip
+    m0s0: PRE-REG answer survives = 1, actual 1 : True
+    m1s4: PRE-REG answer survives = 1, actual 1 : True
+    m0s5: PRE-REG answer survives = 2, actual 2 : True
+    m1s6: PRE-REG answer survives = 4, actual 4 : True
+    -> removing mlp1 (zeroed, from weights) does NOT flip the answer (the L1/L2 copy co-carries it): True
+
+RUNG-4 MASTERY — the full mechanism, traced from weights + edit-predicted:
+  (A) MARKER-GATE = h0.1 attends pos0 (the marker) and its OV writes a re-pointing SHIFT, carried by h0.1 >> h0.3, that moves the dereference SEL_A->SEL_B ONLY on DIFFER (marker x selector). Causally PROVEN (D1).
+  (B) The COPY is a 2-LAYER redundant dereference: L1 (h1.0/h1.3) AND L2 (h2.1/h2.2 re-dereference content[p]).
+  (C) mlp1/mlp2 are major DISCRIMINATIVE margin-writers but NON-DECISIVE — the attention copy sets the argmax (D2: remove mlp1 -> answer survives). mlp0 minor.
+  (D) EDIT-ANY-VALUE, pre-registered: disable marker-gate -> task A True; remove mlp1 -> survives True.
+  => the model is MASTERED: every component's function traced from the weights, every edit predicted. The new primitive: a multi-duty marker-gate (read the task bit, re-point the SHARED copy on the cells where tasks disagree).

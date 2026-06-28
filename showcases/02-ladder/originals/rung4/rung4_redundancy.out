@@ -1,0 +1,30 @@
+=== rung 4 WRITER-POOL REDUNDANCY (native, no ablation) — mean answer margin over 16 cells +9.68 ===
+
+(1) CARRIER SET — each unit's exact signed contribution to the answer margin (writers + / suppressors −):
+      h1.0: +3.754  (writer)
+      h1.3: +2.178  (writer)
+      h2.2: +1.493  (writer)
+      mlp1: +0.708  (writer)
+      mlp2: +0.513  (writer)
+      h2.1: +0.497  (writer)
+      h1.2: +0.218  (writer)
+      h2.0: +0.170  (writer)
+      h2.3: +0.113  (writer)
+      h1.1: +0.026  (inert)
+  -> writers ['h1.0', 'h1.2', 'h1.3', 'h2.0', 'h2.1', 'h2.2', 'h2.3', 'mlp1', 'mlp2']; the marker-gated copy is co-carried across L1+L2 attn AND mlp1/mlp2.
+
+(2) REDUNDANCY (native) — the answer margin vs each writer's additive contribution toward it:
+        h1.0: contribution +3.754  (margin +9.68 > contribution => single-loss survivable)
+        h1.3: contribution +2.178  (margin +9.68 > contribution => single-loss survivable)
+        h2.2: contribution +1.493  (margin +9.68 > contribution => single-loss survivable)
+        mlp1: contribution +0.708  (margin +9.68 > contribution => single-loss survivable)
+        mlp2: contribution +0.513  (margin +9.68 > contribution => single-loss survivable)
+        h2.1: contribution +0.497  (margin +9.68 > contribution => single-loss survivable)
+        h1.2: contribution +0.218  (margin +9.68 > contribution => single-loss survivable)
+        h2.0: contribution +0.170  (margin +9.68 > contribution => single-loss survivable)
+        h2.3: contribution +0.113  (margin +9.68 > contribution => single-loss survivable)
+    -> every single writer-loss is survivable (margin > each contribution) -> a co-carried substitutable set, no floating pool, read from the fan, no group-kill (the per-cell depth-None, read directly).
+
+(3) OVER-DETERMINATION — writers' total contribution +9.64 vs answer margin +9.68 (overproduces by -0.03).
+
+RUNG-4 WRITER POOL (native): the marker-gated answer-write is a co-carried writer set across the L1/L2 attention heads and mlp1/mlp2, named from the exact signed fan; redundancy is the margin vs each carrier's contribution, no ablation — not a floating pool.

@@ -1,0 +1,14 @@
+{
+  "family": "country_capitals",
+  "note": "A DIFFERENT relation (capital-of-country, not landmark-in-city). Tests whether composition-not-lookup and the geography landmark circuit (h9.8 etc.) generalize to another fact family or whether this relation uses its own circuit. Single-token country prompts -> all token-length-matched.",
+  "facts": [
+    {"prompt": "The capital of France is", "target": " Paris"},
+    {"prompt": "The capital of Germany is", "target": " Berlin"},
+    {"prompt": "The capital of Spain is", "target": " Madrid"},
+    {"prompt": "The capital of Italy is", "target": " Rome"},
+    {"prompt": "The capital of Japan is", "target": " Tokyo"},
+    {"prompt": "The capital of Russia is", "target": " Moscow"},
+    {"prompt": "The capital of Egypt is", "target": " Cairo"},
+    {"prompt": "The capital of Greece is", "target": " Athens"}
+  ]
+}

@@ -1,0 +1,41 @@
+=== rung 1 READ — pointer-dereference; answer key SEL = [3, 3, 2, 2, 1, 5, 4, 1] ===
+(A) ALGORITHM — probe content [4, 7, 1, 6, 2] at pos1-5; output == content[SEL[s]] (the copied VALUE)?
+  s=0  SEL=3  content@SEL=1  pred 1 == ans 1 : True
+  s=1  SEL=3  content@SEL=1  pred 1 == ans 1 : True
+  s=2  SEL=2  content@SEL=7  pred 7 == ans 7 : True
+  s=3  SEL=2  content@SEL=7  pred 7 == ans 7 : True
+  s=4  SEL=1  content@SEL=4  pred 4 == ans 4 : True
+  s=5  SEL=5  content@SEL=2  pred 2 == ans 2 : True
+  s=6  SEL=4  content@SEL=6  pred 6 == ans 6 : True
+  s=7  SEL=1  content@SEL=4  pred 4 == ans 4 : True
+  -> ALGORITHM is pointer+copy: True
+
+(B) THE DEREFERENCE HEAD — the head whose pos6 attention peaks at position SEL[s] across selectors:
+  h1.0: attends pos SEL[s] in 8/8 selectors (weight on the pointed pos: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  h1.1: attends pos SEL[s] in 8/8 selectors (weight on the pointed pos: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  h1.2: attends pos SEL[s] in 8/8 selectors (weight on the pointed pos: [1.0, 0.77, 0.98, 0.99, 1.0, 1.0, 1.0, 1.0])
+  h1.3: attends pos SEL[s] in 8/8 selectors (weight on the pointed pos: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  -> the dereference head = h1.0
+
+(C) THE COPY — distributed across the L1 attention BLOCK (a single head reads 'doesn't copy'; the block does):
+  s=0 (wants 1): single h1.0 top [6, 1, 7] False | full L1 attn block top [1, 6, 7] True
+  s=1 (wants 1): single h1.0 top [6, 1, 7] False | full L1 attn block top [1, 7, 6] True
+  s=2 (wants 7): single h1.0 top [7, 6, 4] True | full L1 attn block top [7, 4, 2] True
+  s=3 (wants 7): single h1.0 top [7, 6, 4] True | full L1 attn block top [7, 4, 2] True
+  s=4 (wants 4): single h1.0 top [4, 5, 7] True | full L1 attn block top [4, 5, 3] True
+  s=5 (wants 2): single h1.0 top [2, 0, 7] True | full L1 attn block top [2, 0, 7] True
+  s=6 (wants 6): single h1.0 top [6, 7, 1] True | full L1 attn block top [6, 4, 1] True
+  s=7 (wants 4): single h1.0 top [5, 4, 7] False | full L1 attn block top [4, 5, 3] True
+  -> single head copies False (distributed — NOTE 8: a redundant/co-carrier head reads 'not the carrier'); the L1 attention BLOCK copies True (the answer is the SUM of the 4 dereference heads)
+
+(D) THE COMPOSITION — the pointer routing h1.0 -> pos SEL[s] (qk_composition_shift; recovers p(s)=SEL[s]):
+  h0.3: routes pos6->SEL[s] by +0.182 (mean K+Q comp); reads the selector (pos0) in 0/8
+  -> the POINTER source = h0.3 — reads the selector at pos0 and routes the dereference head to position SEL[s]. The intermediate p(s)=SEL[s] is RECOVERED against the known answer key.
+
+(E) EXACT DECOMPOSITION — answer logit = Σ component writes through ln_f (GATE-R, residual -> 0):
+  s=0, answer token 1: Σ contribs + bias +10.013 == model logit +10.013 (GATE-R 1.8e-15); top writers [('attn1', 5.07), ('mlp1', 2.49), ('mlp2', 1.28), ('attn2', 0.54)]
+
+(F) I/O REGENERATION — regenerate the model's output from the account (L1 attention peak -> copy), fresh content:
+    account-vs-model output match: 400/400; L1 peak == SEL[s]: 400/400  -> I/O regenerated True
+
+RUNG 1 READ: pointer+copy True; dereference h1.0 copies True; pointer source h0.3 routes -> SEL[s] (intermediate recovered); GATE-R 1.8e-15; I/O regenerated 400/400.

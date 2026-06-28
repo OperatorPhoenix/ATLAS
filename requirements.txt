@@ -1,0 +1,16 @@
+# EXACT-ATLAS white-box instrument — runtime dependencies.
+#
+# Validated 2026-06-19 under WSL conda env `ebt`: python 3.12.12, numpy 2.3.5,
+# torch 2.10.0 (cu126), transformers 4.44.2 — all three gates pass
+# (--self-test / --validate-real / --validate-gpt2).
+# Also runs on numpy 2.4.0 / torch 2.9.1+cpu / transformers 4.57.3 (external
+# review). The first two (no-download) gates have also been observed working under
+# Python 3.14. The range is broad and the code is NOT version-fragile; CPU torch is
+# fine (gpt2-small runs on CPU). An external reader should NOT be forced onto CUDA.
+#
+# Everything else exact_atlas.py / native_compiler.py import is the standard
+# library (sys, os, json, math, itertools, collections).
+
+numpy>=2.3,<3
+torch>=2.4
+transformers>=4.44

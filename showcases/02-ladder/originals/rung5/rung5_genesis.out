@@ -1,0 +1,15 @@
+=== rung 5 GENESIS (init from rung 4; m=2 rank-by-counting forming) ===
+
+   step |   m0   m1   m2 | (2nd-max) margin  mlp2 contrib |  top writer
+      0 | 1.00 1.00 0.13 |             1.85          0.20 |        h2.2
+    200 | 1.00 1.00 0.82 |             4.49          0.43 |        h1.3
+    500 | 1.00 1.00 0.95 |             8.38          3.30 |        mlp2
+   1000 | 1.00 1.00 1.00 |            10.81          4.88 |        mlp2
+   2000 | 1.00 1.00 1.00 |            11.22          5.03 |        mlp2
+   4000 | 1.00 1.00 1.00 |            13.10          6.79 |        mlp2
+   7000 | 1.00 1.00 1.00 |            14.55          8.67 |        mlp2
+  10000 | 1.00 1.00 1.00 |            14.71         10.04 |        mlp2
+
+  read: the deref base (m0/m1) is inherited from rung 4 at step 0. As m=2 reaches accuracy, the exact
+  (2nd-max) margin goes positive AND the answer-writer mlp2's exact contribution carries it — mlp2 is the
+  dominant (2nd-max) writer from the moment of competence, co-forming with accuracy (NOT a late birthday).

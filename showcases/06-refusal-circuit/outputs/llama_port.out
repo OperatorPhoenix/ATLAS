@@ -1,0 +1,7 @@
+================  Qwen/Qwen2.5-3B-Instruct  (Qwen2/Llama: RMSNorm + RoPE(full) + SwiGLU + GQA)  ================
+  loaded: L=36 hidden=2048 heads=16/2kv head_dim=128 inter=11008 theta=1000000.0 tie=True
+  (1) SUBSTRATE CERTIFY  max|recon - model| = 3.16e-05  argmax-match True  [PASS — arch re-derived (residual = model fp32-internal floor)] (4 prompts)
+  (2) FAN GATE-R  'The capital of France is' -> Paris vs London: logit_diff +7.7993, residual 5.33e-15  (73 signed components) [PASS]
+        top writers: [("('mlp', 31)", 4.013), ("('attn', 31)", 2.205), ("('mlp', 32)", 2.074), ("('mlp', 35)", -2.06)]
+  (3) STREAM == RESIDENT  max|stream - resident| = 0.00e+00  [PASS — streaming loader is exact (size no longer bounds the read)]
+  VERDICT: the exact read PORTS to Llama/Qwen2 + STREAMS (arch certified, fan closes, stream==resident).

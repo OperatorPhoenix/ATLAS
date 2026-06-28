@@ -1,0 +1,20 @@
+T = [7, 2, 1, 6, 0, 4, 3, 5]  | EXACT FROM-WEIGHTS TRACE of mlp0+mlp1, certified end-to-end (model in float64)
+
+(A) END-TO-END from-weights reconstruction vs the model (float64), over all 16 cells:
+    max |logits_recon - model_logits|     = 1.1e-14  (-> 0: the whole forward is re-derived, nothing trusted)
+    max |mlp0_output_recon - model_mlp0|   = 3.3e-16  (-> 0: mlp0 traced EXACTLY from c_fc/gelu/c_proj)
+    max |mlp1_output_recon - model_mlp1|   = 4.4e-16  (-> 0: mlp1 traced EXACTLY from c_fc/gelu/c_proj)
+
+(B) PER-NEURON EXACT TRACE (read -> gelu -> write), and the role at the from-weights grain:
+    mlp0 = GENERATE (per-neuron contribution to BOTH candidates {succ,T}); mlp1 = SELECT (parity-read -> s/t)
+     eq2->3 (s=3,t=1): mlp0 top-3 candidate-writers (n, ->s, ->t): n39(+0.5/+0.9) n43(+0.7/+0.5) n40(+0.1/+0.6)
+                       mlp1 top-3 selectors (n, contrib to s-t): n38(+9.9) n43(+1.8) n45(-1.7)
+     oq2->1 (s=3,t=1): mlp0 top-3 candidate-writers (n, ->s, ->t): n39(+0.4/+0.7) n43(+0.5/+0.3) n3(+0.1/+0.4)
+                       mlp1 top-3 selectors (n, contrib to s-t): n45(-2.2) n11(-1.9) n16(-1.8)
+     eq5->6 (s=6,t=4): mlp0 top-3 candidate-writers (n, ->s, ->t): n6(+1.4/+2.1) n5(+1.1/+1.2) n31(+0.9/+1.2)
+                       mlp1 top-3 selectors (n, contrib to s-t): n21(+17.2) n47(-7.4) n34(-5.8)
+     oq5->4 (s=6,t=4): mlp0 top-3 candidate-writers (n, ->s, ->t): n6(+1.4/+2.0) n5(+1.1/+1.2) n27(+0.6/+1.4)
+                       mlp1 top-3 selectors (n, contrib to s-t): n46(-9.3) n47(-7.8) n34(-7.1)
+
+CERTIFIED: the full forward + both MLPs reconstruct from the weights to machine-zero (logit 1e-14, mlp0 3e-16, mlp1 4e-16). nothing trusted; everything re-derived.
+wrote exact_trace.json

@@ -1,0 +1,27 @@
+=== rung 4 COMPLETE COMPONENT ACCOUNT (base way) — every component roled off the exact decomposition, all 16 cells ===
+
+(closure) exact decomposition residual (|Σ component DLA − logit_diff|), worst over 16 cells: 3.6e-15 (-> 0 BY CONSTRUCTION — every component accounted, nothing unexplained)
+
+    comp | mean|DLA|  meanDLA |  LNsh |  OVrk/PR | modal role (across 16 cells)
+  --------------------------------------------------------------------------------------------
+    h0.0 |     0.482   +0.278 |  0.91 |      0.0 | MOVER (copy)
+    h0.1 |     0.506   -0.033 |  0.95 |      0.0 | NEG-MOVER (copy-suppress)  <- MARKER-GATE (multi-duty, by composition; direct DLA~0)
+    h0.2 |     0.168   -0.085 |  0.93 |      6.0 | minor
+    h0.3 |     0.317   +0.058 |  0.94 |      0.0 | MOVER (copy)  <- SELECTOR-ROUTER (by composition; direct DLA~0)
+    h1.0 |     3.716   +3.716 |  0.65 |      0.0 | MOVER (copy)  <- SHARED COPY ORGAN (writes the dereferenced token)
+    h1.1 |     0.202   +0.016 |  0.97 |      4.0 | minor
+    h1.2 |     0.550   +0.199 |  0.88 |      0.5 | MOVER (copy)
+    h1.3 |     2.584   +2.258 |  0.77 |      0.0 | MOVER (copy)  <- SHARED COPY ORGAN (writes the dereferenced token)
+    h2.0 |     0.232   +0.215 |  0.98 |      2.0 | MOVER (copy)
+    h2.1 |     0.732   +0.507 |  0.91 |      0.5 | MOVER (copy)
+    h2.2 |     1.525   +1.525 |  0.82 |      0.0 | MOVER (copy)
+    h2.3 |     0.295   +0.108 |  0.98 |      4.0 | minor
+    mlp0 |     0.239   -0.006 |  0.99 |     20.1 | minor
+    mlp1 |     0.767   +0.623 |  0.89 |     12.5 | STORE (concentrated) writer(+)
+    mlp2 |     0.857   +0.581 |  0.98 |     18.9 | STORE (concentrated) writer(+)
+
+  WRITERS (real positive DLA, the copy organ + any L2/MLP writers): ['h0.0', 'h0.3', 'h1.0', 'h1.2', 'h1.3', 'h2.1', 'h2.2', 'mlp1', 'mlp2']
+  ROUTERS (by composition, direct DLA~0; rung4_read): ['h0.1', 'h0.3']
+  MINOR/INERT (|DLA| small or hollow — accounted as not load-bearing for the answer write): ['h0.2', 'h1.1', 'h2.0', 'h2.3', 'mlp0']
+
+RUNG-4 COMPLETE ACCOUNT: the exact decomposition CLOSES (residual 4e-15 -> 0) and EVERY component is named — writers by exact DLA, routers by composition, the rest minor/inert. No component unaccounted (the base bar).

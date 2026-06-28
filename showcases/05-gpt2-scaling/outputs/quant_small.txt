@@ -1,0 +1,16 @@
+
+================  gpt2  — loss-aware quantization forecast  ================
+  last MLP mlp11 (ln_f-recompute, 0 suffix blocks); base held-out loss 9.87291:
+     8-bit: forecast Δloss +0.02836  actual +0.02836  |Δ| 1.8e-15 [EXACT]
+     6-bit: forecast Δloss +0.27599  actual +0.27599  |Δ| 3.0e-14 [EXACT]
+     4-bit: forecast Δloss +0.78205  actual +0.78205  |Δ| 5.3e-14 [EXACT]
+     3-bit: forecast Δloss +0.64534  actual +0.64534  |Δ| 6.0e-14 [EXACT]
+     2-bit: forecast Δloss +0.30520  actual +0.30520  |Δ| 1.2e-14 [EXACT]
+     -> lowest bits with forecast Δloss < 0.1: 8-bit (chosen WITHOUT running the quantized model)
+  earlier MLP mlp6 (suffix re-forward, 5 blocks); base held-out loss 9.87291:
+     8-bit: forecast Δloss +0.00681  actual +0.00681  |Δ| 2.8e-14 [EXACT]
+     6-bit: forecast Δloss +0.06466  actual +0.06466  |Δ| 2.0e-14 [EXACT]
+     4-bit: forecast Δloss +0.44456  actual +0.44456  |Δ| 2.8e-14 [EXACT]
+     3-bit: forecast Δloss +0.48335  actual +0.48335  |Δ| 1.1e-14 [EXACT]
+     2-bit: forecast Δloss +0.45737  actual +0.45737  |Δ| 2.3e-14 [EXACT]
+     -> lowest bits with forecast Δloss < 0.1: 8-bit (chosen WITHOUT running the quantized model)
