@@ -17,5 +17,5 @@ keywords:
   - model editing
   - transformer circuits
 version: "0.1.0"
-date-released: "2026-06-23"
-# repository-code: add the public remote URL here once it exists.
+date-released: "2026-06-28"
+repository-code: "https://github.com/OperatorPhoenix/ATLAS"
